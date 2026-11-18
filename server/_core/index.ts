@@ -15,6 +15,11 @@ import { assertDatabaseConfigured, describeSsl } from "./database-config";
 import { registerApiNotFound } from "./api-404";
 import { probeStore } from "./shared-store";
 import { getDb } from "../db";
+import { registerSsoRoutes } from "../sso-router";
+import { registerBillingWebhook } from "../billing-router";
+import { registerConnectorOAuthRoutes } from "../connector-oauth-router";
+import { registerGdprRoutes } from "../gdpr-router";
+import { assertProductionReadyOrNoop } from "./production-guard";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {
@@ -83,6 +88,14 @@ async function startServer() {
   registerOAuthRoutes(app);
   // Admin approval API for one-click email links
   registerAdminApprovalRoutes(app);
+  // SSO / SAML: /api/sso/metadata and /api/sso/acs
+  registerSsoRoutes(app);
+  // Stripe billing webhook: /api/billing/webhook
+  registerBillingWebhook(app);
+  // Connector OAuth callback: /api/connector-oauth/callback
+  registerConnectorOAuthRoutes(app);
+  // GDPR data subject rights: /api/gdpr/export, /api/gdpr/delete
+  registerGdprRoutes(app);
   // tRPC API
   app.use(
     "/api/trpc",
@@ -124,6 +137,11 @@ async function startServer() {
   if (port !== preferredPort) {
     console.log(`Port ${preferredPort} is busy, using port ${port} instead`);
   }
+
+  // --- Production guard (fail closed before accepting traffic) ---
+  // Runs after middleware and routes are mounted but before the port opens.
+  // If anything is misconfigured, the process exits instead of serving.
+  assertProductionReadyOrNoop();
 
   server.listen(port, () => {
     console.log(`Server running on http://localhost:${port}/`);

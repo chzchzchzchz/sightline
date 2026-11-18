@@ -42,6 +42,10 @@ const ForgotPassword = lazyLoad(() => import("./pages/ForgotPassword"));
 const LeadProcessor = lazyLoad(() => import("./pages/LeadProcessor"));
 const WebinarGenerator = lazyLoad(() => import("./pages/WebinarGenerator"));
 const Security = lazyLoad(() => import("./pages/Security"));
+const Organization = lazyLoad(() => import("./pages/Organization"));
+const SSOConfig = lazyLoad(() => import("./pages/SSOConfig"));
+const Billing = lazyLoad(() => import("./pages/Billing"));
+const ConnectorOAuth = lazyLoad(() => import("./pages/ConnectorOAuth"));
 import { GlobalSearch } from "./components/GlobalSearch";
 import { GlobalAIChat } from "./components/GlobalAIChat";
 import { SupportBot } from "./components/SupportBot";
@@ -87,6 +91,10 @@ function Router() {
       <Route path="/lead-processor" component={LeadProcessor} />
       <Route path="/webinar-generator" component={WebinarGenerator} />
       <Route path="/security" component={Security} />
+      <Route path="/organization" component={Organization} />
+      <Route path="/sso-config" component={SSOConfig} />
+      <Route path="/billing" component={Billing} />
+      <Route path="/connector-oauth" component={ConnectorOAuth} />
       <Route path={"/404"} component={NotFound} />
       <Route component={NotFound} />
     </Switch>

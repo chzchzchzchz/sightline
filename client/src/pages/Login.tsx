@@ -6,7 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { APP_LOGO, APP_TITLE } from "@/const";
 import { trpc } from "@/lib/trpc";
 import { Link, useLocation } from "wouter";
-import { Loader2, AlertCircle } from "lucide-react";
+import { Loader2, AlertCircle, ShieldCheck, Lock } from "lucide-react";
 
 export default function Login() {
   const [, setLocation] = useLocation();
@@ -27,7 +27,6 @@ export default function Login() {
         setChallengeId(res.challengeId);
         return;
       }
-      // Invalidate auth cache and redirect to home
       utils.auth.me.invalidate();
       setLocation("/");
     },
@@ -43,8 +42,6 @@ export default function Login() {
     },
     onError: (err: { message?: string }) => {
       setError(err.message || "That code is not valid");
-      // An expired or exhausted challenge cannot be retried, so send them back to the
-      // password step rather than leaving them typing codes at a dead challenge.
       if (/expired|start over/i.test(err.message || "")) {
         setChallengeId(null);
         setCode("");
@@ -119,7 +116,6 @@ export default function Login() {
                     value={code}
                     onChange={(e) => setCode(e.target.value)}
                     placeholder={useBackupCode ? "XXXXX-XXXXX" : "000000"}
-                    // A phone keypad for digits, and no autocorrect mangling a code.
                     inputMode={useBackupCode ? "text" : "numeric"}
                     autoComplete="one-time-code"
                     autoCapitalize="off"
@@ -169,7 +165,10 @@ export default function Login() {
         /* Login Form */
         <Card>
           <CardHeader>
-            <CardTitle>Sign In</CardTitle>
+            <CardTitle className="flex flex-wrap items-center gap-2">
+              <Lock className="h-4 w-4" />
+              Sign In
+            </CardTitle>
             <CardDescription>
               Enter your credentials to access your account
             </CardDescription>
@@ -230,6 +229,34 @@ export default function Login() {
           </CardContent>
         </Card>
         )}
+
+        {/* SSO / SAML sign-in for enterprise customers */}
+        <Card className="border-caution/30 bg-caution-subtle/50">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <ShieldCheck className="h-4 w-4 text-caution" />
+              Single Sign-On (SAML)
+            </CardTitle>
+            <CardDescription>
+              Sign in with your company identity provider (Okta, Entra ID, OneLogin, etc.)
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            <p className="text-sm text-ink-muted">
+              If your organization uses SSO, your admin configures it on the SSO / SAML
+              page in the sidebar. Once configured, you can sign in through your IdP
+              without a password.
+            </p>
+            <Button
+              onClick={() => setLocation("/sso-config")}
+              variant="outline"
+              className="w-full"
+            >
+              <ShieldCheck className="mr-2 h-4 w-4" />
+              Go to SSO Setup
+            </Button>
+          </CardContent>
+        </Card>
 
         {/* Links */}
         <div className="text-center space-y-2 text-sm">

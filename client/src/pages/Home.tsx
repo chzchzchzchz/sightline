@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Mail, Phone, TrendingUp, Building2, Users, Flame, Zap, ArrowRight, Sparkles, Target, Calendar, MapPin, UserCircle, FileSpreadsheet, DollarSign } from "lucide-react";
+import { Mail, Phone, TrendingUp, Building2, Users, Flame, Zap, ArrowRight, Sparkles, Target, Calendar, MapPin, UserCircle, FileSpreadsheet, DollarSign, RefreshCw, Database } from "lucide-react";
 import { Linkedin } from "@/components/icons/linkedin";
 import { ContextualAI } from "@/components/ContextualAI";
 import { DemoTour } from "@/components/DemoTour";
@@ -221,7 +221,28 @@ export default function Home() {
             and it describes an empty pipeline rather than an empty workspace. Say
             which one it is before they read the numbers as their own. */}
         {!accountsLoading && (accounts?.length ?? 0) === 0 ? (
-          <EmptyWorkspace what="data in this workspace" />
+          <Card className="border-caution/30 bg-caution-subtle/50">
+            <CardContent className="py-10 text-center">
+              <Database className="mx-auto mb-4 h-12 w-12 text-caution" />
+              <h3 className="mb-1 text-xl font-semibold">No data yet</h3>
+              <p className="mx-auto max-w-md text-sm text-ink-muted mb-6">
+                This workspace is empty. Load sample data to see the dashboard in action,
+                or import your own accounts.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                <Button
+                  onClick={() => setLocation("/organization")}
+                  variant="outline"
+                  className="w-full sm:w-auto"
+                >
+                  <RefreshCw className="mr-2 h-4 w-4" /> Load Demo Data
+                </Button>
+                <Button onClick={() => setLocation("/import")}>
+                  Import CSV
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
         ) : null}
 
         <ContextualAI context="home" placeholder="Ask about today's pipeline…" />

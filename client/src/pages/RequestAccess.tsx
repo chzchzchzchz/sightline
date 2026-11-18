@@ -2,17 +2,26 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { APP_LOGO, APP_TITLE } from "@/const";
 import { trpc } from "@/lib/trpc";
 import { Link } from "wouter";
-import { Loader2, CheckCircle, AlertCircle, Mail } from "lucide-react";
+import { Loader2, CheckCircle, AlertCircle, Mail, Building2, Users, Briefcase } from "lucide-react";
 
 export default function RequestAccess() {
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
+  const [companySize, setCompanySize] = useState("");
+  const [role, setRole] = useState("");
   const [reason, setReason] = useState("");
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
@@ -135,6 +144,46 @@ export default function RequestAccess() {
                   value={company}
                   onChange={(e) => setCompany(e.target.value)}
                 />
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="companySize">Company Size</Label>
+                  <Select
+                    value={companySize}
+                    onValueChange={(value) => setCompanySize(value || "")}
+                  >
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select size" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="1-10">1–10 employees</SelectItem>
+                      <SelectItem value="11-50">11–50 employees</SelectItem>
+                      <SelectItem value="51-200">51–200 employees</SelectItem>
+                      <SelectItem value="201-1000">201–1,000 employees</SelectItem>
+                      <SelectItem value="1000+">1,000+ employees</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="role">Your Role</Label>
+                  <Select
+                    value={role}
+                    onValueChange={(value) => setRole(value || "")}
+                  >
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select role" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="sales_leader">Sales Leader (VP/CRO)</SelectItem>
+                      <SelectItem value="revops">RevOps / SalesOps</SelectItem>
+                      <SelectItem value="account_executive">Account Executive</SelectItem>
+                      <SelectItem value="founder">Founder / CEO</SelectItem>
+                      <SelectItem value="investor">Investor / Advisor</SelectItem>
+                      <SelectItem value="other">Other</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
               </div>
 
               <div className="space-y-2">

@@ -135,19 +135,41 @@ export function securityHeaders(_req: Request, res: Response, next: NextFunction
     "geolocation=(), microphone=(), camera=(), payment=()"
   );
   
-  // Content Security Policy (basic - adjust as needed)
-  // Note: This is a permissive CSP for development; tighten for production
-  //
-  // worker-src needs its own directive with blob: — mermaid (pulled in by the
-  // streamdown markdown renderer used by every AI chat surface) renders diagrams
-  // in a blob: worker. Without this, worker-src falls back to script-src, which
-  // has no blob:, and the browser silently blocks the worker: mermaid code blocks
-  // in an AI response render as nothing, with only a console CSP violation to
-  // explain why.
-  res.setHeader(
-    "Content-Security-Policy",
-    "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https: blob:; connect-src 'self' https:;"
-  );
+  // HSTS — only over HTTPS, one year, include subdomains, preload eligible.
+  // Never set over plain HTTP: a browser that caches this header will refuse
+  // to connect over HTTP for a year, locking itself out.
+  if (_req.protocol === "https" || _req.headers["x-forwarded-proto"] === "https") {
+    res.setHeader(
+      "Strict-Transport-Security",
+      "max-age=31536000; includeSubDomains; preload"
+    );
+  }
+
+  // Content Security Policy.
+  // Production: no 'unsafe-inline', no 'unsafe-eval'. All inline styles/scripts
+  // must move to external assets with nonces or hashes. The dev CSP keeps
+  // 'unsafe-inline' so Vite HMR and the dev server work without a build step.
+  const isProd = process.env.NODE_ENV === "production";
+  if (isProd) {
+    res.setHeader(
+      "Content-Security-Policy",
+      "default-src 'self'; " +
+      "script-src 'self' https://cdn.jsdelivr.net; " +
+      "worker-src 'self' blob:; " +
+      "style-src 'self' https://fonts.googleapis.com; " +
+      "font-src 'self' https://fonts.gstatic.com; " +
+      "img-src 'self' data: https: blob:; " +
+      "connect-src 'self' https:; " +
+      "base-uri 'self'; " +
+      "form-action 'self'; " +
+      "frame-ancestors 'none'"
+    );
+  } else {
+    res.setHeader(
+      "Content-Security-Policy",
+      "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https: blob:; connect-src 'self' https:;"
+    );
+  }
   
   next();
 }
@@ -178,6 +200,49 @@ export function rateLimiter(req: Request, res: Response, next: NextFunction) {
       console.error("[Security] rate limit store unavailable, allowing request:", err?.message);
       next();
     });
+}
+
+/**
+ * Per-organization rate limiter for sensitive endpoints (billing, SSO, OAuth).
+ *
+ * Keys on orgId rather than IP, so one customer's checkout attempts don't
+ * consume another's budget, and a single IP behind a corporate NAT doesn't
+ * get throttled for every org sharing it.
+ *
+ * Usage: app.use("/api/billing", perOrgRateLimiter());
+ *
+ * Fails open like `rateLimiter` — a store blip doesn't break billing —
+ * but logs a warning so the operator notices.
+ */
+export function perOrgRateLimiter({
+  windowMs = 15 * 60 * 1000,
+  maxRequests = 100,
+}: {
+  windowMs?: number;
+  maxRequests?: number;
+} = {}) {
+  return (req: Request, res: Response, next: NextFunction) => {
+    // orgId is attached to the request by the tRPC context middleware or
+    // by express routes that resolve it. Fall back to IP when unknown.
+    const orgId = (req as any).orgId || getClientIP(req);
+    const key = `org-ratelimit:${orgId}`;
+
+    void getStore()
+      .increment(key, windowMs)
+      .then(async (count) => {
+        if (count <= maxRequests) return next();
+        const remaining = await getStore().ttl(key);
+        res.status(429).json({
+          error: "Too many requests",
+          message: "Organization rate limit exceeded. Please try again later.",
+          retryAfter: Math.max(1, Math.ceil(remaining / 1000)),
+        });
+      })
+      .catch((err) => {
+        console.error("[Security] per-org rate limit store unavailable, allowing request:", err?.message);
+        next();
+      });
+  };
 }
 
 /*

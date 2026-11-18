@@ -2,7 +2,7 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
-import { ChevronsRight, Menu, Search } from "lucide-react";
+import { ChevronsRight, Menu, Search, FlaskConical } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { useLocation } from "wouter";
 import { Sidebar } from "./Sidebar";
@@ -111,6 +111,18 @@ export function AppShell({
             scrolls under them and its final line is unreadable — on the dashboard that
             was the hot-lead count, permanently hidden behind the Help button. */}
         <main className="min-w-0 flex-1 px-3 pt-5 pb-28 md:px-5 lg:px-6">
+          {typeof window !== "undefined" && localStorage.getItem("demo-banner") !== "hidden" && (
+            <div className="mb-3 flex items-center gap-2 rounded-lg border border-caution/30 bg-caution-subtle px-3 py-2">
+              <FlaskConical className="h-4 w-4 text-caution" />
+              <span className="text-xs text-caution font-medium">
+                Demo mode — data is synthetic, features are live. Try Organization, SSO,
+                Billing, and Connector OAuth in the sidebar.
+              </span>
+              <Button variant="ghost" size="sm" onClick={() => localStorage.setItem("demo-banner", "hidden")}>
+                <span className="text-caution">Hide</span>
+              </Button>
+            </div>
+          )}
           {children}
         </main>
       </div>

@@ -39,6 +39,11 @@ export const organizations = mysqlTable("organizations", {
    * there should be one; until then this changes nothing for anybody.
    */
   entitlements: json("entitlements"),
+  /**
+   * Stripe Customer ID for this organization's billing. Null until the org
+   * has started a checkout flow. Set by _core/stripe.ts ensureCustomer().
+   */
+  stripeCustomerId: varchar("stripe_customer_id", { length: 255 }),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });

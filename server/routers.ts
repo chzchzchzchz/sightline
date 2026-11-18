@@ -48,6 +48,11 @@ import { notifyOwner } from "./_core/notification";
 import { getApprovalLinks } from "./admin-approval-api";
 import { hotLeadsRouter } from "./hot-leads-router";
 import { recordFailedLogin, clearLoginAttempts, getLoginLockout, validatePasswordComplexity, logSecurityEvent, getClientIP } from "./_core/security";
+import { orgRouter } from "./org-router";
+import { ssoRouter } from "./sso-router";
+import { connectorOAuthRouter } from "./connector-oauth-router";
+import { billingRouter } from "./billing-router";
+import { gdprRouter } from "./gdpr-router";
 // logSecurityEvent (above) only writes to console — ephemeral, gone on restart, no
 // admin UI reads it. auditLogs is the persisted, queryable table this app already
 // has a schema and a full set of typed logging helpers for — audit.ts's
@@ -165,6 +170,11 @@ export const appRouter = router({
       }),
   }),
   invites: invitesRouter,
+  org: orgRouter,
+  sso: ssoRouter,
+  connectorOAuth: connectorOAuthRouter,
+  billing: billingRouter,
+  gdpr: gdprRouter,
   sixsenseAnalytics: sixsenseAnalyticsRouter,
   analytics: router({
     overview: protectedProcedure.query(async ({ ctx }) => {
@@ -315,6 +325,17 @@ export const appRouter = router({
         const orgId = selfServe
           ? await createOrganization(db, `${input.name}'s workspace`)
           : DEFAULT_ORG_ID;
+
+        // Seed a brand-new self-serve organization with realistic demo data so the
+        // dashboard has something to show instead of an empty workspace.
+        if (selfServe) {
+          try {
+            await (await import("./_core/demo-seed")).seedDemoData(db, orgId);
+          } catch (seedErr) {
+            // Never block signup on demo data — an empty workspace is still usable.
+            console.error("[Demo seed] could not seed new org:", (seedErr as Error)?.message);
+          }
+        }
 
         // tenancy-exempt: signup creates the user row; the org is resolved immediately above
         const result = await db.insert(users).values({

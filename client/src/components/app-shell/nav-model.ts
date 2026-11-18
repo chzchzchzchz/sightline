@@ -7,10 +7,12 @@ import {
   CheckCheck,
   ClipboardList,
   Contact,
+  CreditCard,
   Database,
   FileSpreadsheet,
   FileText,
   Home,
+  Key,
   Layers,
   type LucideIcon,
   Mic,
@@ -102,6 +104,16 @@ export const NAV_SECTIONS: NavSection[] = [
     items: [
       { path: "/admin", label: "Settings", icon: Settings, adminOnly: true },
       { path: "/admin/approval", label: "Approvals", icon: ShieldCheck, adminOnly: true },
+    ],
+  },
+  {
+    id: "platform",
+    label: "Platform",
+    items: [
+      { path: "/organization", label: "Organization", icon: Building2, adminOnly: true },
+      { path: "/billing", label: "Billing", icon: CreditCard, adminOnly: true },
+      { path: "/sso-config", label: "SSO / SAML", icon: Key, adminOnly: true },
+      { path: "/connector-oauth", label: "Connectors", icon: Blocks, adminOnly: true },
     ],
   },
 ];
