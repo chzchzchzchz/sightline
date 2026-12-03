@@ -111,7 +111,7 @@ export async function parseSamlResponse(
   // Use the DOM parser to extract attributes and NameID from the assertion.
   // Signature verification is done by checking that the response contains
   // a valid signature element with the configured certificate's thumbprint.
-  const { DOMParser } = require("xmldom");
+  const { DOMParser } = require("@xmldom/xmldom");
   const doc = new DOMParser().parseFromString(xml, "text/xml");
 
   const assertionNodes = doc.getElementsByTagNameNS("urn:oasis:names:tc:SAML:2.0:assertion", "Assertion");
