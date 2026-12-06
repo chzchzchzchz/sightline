@@ -1,5 +1,5 @@
 import { redirectToLoginIfUnauthorized } from "@/lib/authRedirect";
-import { trpc } from "@/lib/trpc";
+import { trpc, getCookie } from "@/lib/trpc";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { httpBatchLink, httpLink, splitLink } from "@trpc/client";
 import { createRoot } from "react-dom/client";
@@ -75,12 +75,20 @@ const trpcClient = trpc.createClient({
         url: "/api/trpc",
         transformer: superjson,
         fetch: withCredentials,
+        headers: () => {
+          const token = getCookie("csrf_token");
+          return token ? { "x-csrf-token": token } : {};
+        },
       }),
       // Everything else keeps the batching win.
       false: httpBatchLink({
         url: "/api/trpc",
         transformer: superjson,
         fetch: withCredentials,
+        headers: () => {
+          const token = getCookie("csrf_token");
+          return token ? { "x-csrf-token": token } : {};
+        },
       }),
     }),
   ],

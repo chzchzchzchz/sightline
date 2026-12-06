@@ -1,4 +1,5 @@
 import { COOKIE_NAME } from "@shared/const";
+import { generateCsrfToken, clearCsrfToken } from "./_core/csrf";
 import { isDecisionMaker } from "@shared/taxonomy";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { LLM_UNAVAILABLE_NOTE } from "./_core/llm";
@@ -105,6 +106,9 @@ async function issueSession(
     ...getSessionCookieOptions(ctx.req),
     maxAge: 7 * 24 * 60 * 60 * 1000,
   });
+
+  // Generate CSRF token for same-origin protection on state-changing requests
+  generateCsrfToken(ctx.res);
 
   return {
     success: true as const,
@@ -266,6 +270,7 @@ export const appRouter = router({
     logout: publicProcedure.mutation(async ({ ctx }) => {
       const cookieOptions = getSessionCookieOptions(ctx.req);
       ctx.res.clearCookie(COOKIE_NAME, { ...cookieOptions, maxAge: -1 });
+      clearCsrfToken(ctx.res);
       if (ctx.user) {
         await logUserLogout(ctx.user.id, ctx.user.email ?? "unknown", getClientIP(ctx.req), ctx.req.headers["user-agent"]);
       }
@@ -284,6 +289,15 @@ export const appRouter = router({
       .mutation(async ({ input, ctx }) => {
         const db = await getDb();
         if (!db) throw new Error("Database not available");
+
+        // Rate limit signup attempts per IP to prevent abuse
+        const signupIp = getClientIP(ctx.req);
+        const signupStore = await (await import("./_core/shared-store")).getStore();
+        const signupCount = await signupStore.increment(`signup:${signupIp}`, 15 * 60 * 1000);
+        if (signupCount > 20) {
+          logSecurityEvent("SIGNUP_RATE_LIMITED", { ip: signupIp }, "warn");
+          throw new Error("Too many signup attempts. Please try again later.");
+        }
 
         // Validate password complexity
         const passwordError = validatePasswordComplexity(input.password);

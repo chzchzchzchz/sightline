@@ -4,6 +4,7 @@ import { ZodError } from "zod";
 import superjson from "superjson";
 import type { TrpcContext } from "./context";
 import { assertDeploymentConnectorAllowed, assertOrgAllowed, orgIdFor } from "./tenancy";
+import { sanitizeError } from "./security-sanitize";
 
 /**
  * Extracted as a standalone function (rather than inlined in `.create()`) so it can
@@ -29,7 +30,19 @@ export function formatTrpcError({ shape, error }: { shape: any; error: any }) {
   const zodMessage =
     error.cause instanceof ZodError ? error.cause.issues[0]?.message : undefined;
 
-  return { ...shape, message: zodMessage ?? shape.message, data: dataWithoutStack };
+  const userMessage = zodMessage ?? shape.message;
+
+  // Sanitize the error message to prevent information leakage. Never return
+  // raw error messages from the server — they may contain stack traces, file
+  // paths, database schema, or other internal details. TRPC errors already have
+  // safe messages (e.g. "Invalid email or password"), so preserve them.
+  if (error instanceof TRPCError) {
+    return { ...shape, message: error.message, data: dataWithoutStack };
+  }
+
+  const safe = sanitizeError(new Error(userMessage), `tRPC error: ${shape.path}`);
+
+  return { ...shape, message: safe.message, data: dataWithoutStack };
 }
 
 const t = initTRPC.context<TrpcContext>().create({

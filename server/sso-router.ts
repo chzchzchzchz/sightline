@@ -33,12 +33,14 @@ import { sdk } from "./_core/sdk";
 import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { logUserLogin } from "./_core/audit";
+import { getStore } from "./_core/shared-store";
 import {
   logSSOConfigured,
   logSSOLogin,
   logSSOLoginFailed,
 } from "./_core/audit-extended";
 import { getClientIP } from "./_core/security";
+import { generateCsrfToken } from "./_core/csrf";
 
 /**
  * tRPC router for SSO management.
@@ -187,6 +189,16 @@ export function registerSsoRoutes(app: Express): void {
 
   // Assertion Consumer Service — the IdP POSTs the SAML response here.
   app.post("/api/sso/acs", async (req: Request, res: Response) => {
+    // Rate limit SSO ACS per IP
+    const clientIP = req.socket?.remoteAddress || req.ip || "unknown";
+    const ssoStore = await getStore();
+    const ssoCount = await ssoStore.increment(`sso-acs:${clientIP}`, 15 * 60 * 1000);
+    if (ssoCount > 20) {
+      const remaining = await ssoStore.ttl(`sso-acs:${clientIP}`);
+      res.status(429).send("<html><body>Too many SSO attempts. Please try again later.</body></html>");
+      return;
+    }
+
     const { SAMLResponse, RelayState } = req.body as { SAMLResponse?: string; RelayState?: string };
     if (!SAMLResponse) {
       res.status(400).send("<html><body>Missing SAMLResponse</body></html>");
@@ -250,6 +262,7 @@ export function registerSsoRoutes(app: Express): void {
 
     const cookieOptions = getSessionCookieOptions(req as any);
     res.cookie(COOKIE_NAME, token, { ...cookieOptions, maxAge: 7 * 24 * 60 * 60 * 1000 });
+    generateCsrfToken(res);
 
     await logUserLogin(user.id, user.email, getClientIP(req as any), (req as any).headers["user-agent"]);
 

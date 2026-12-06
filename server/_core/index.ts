@@ -20,6 +20,7 @@ import { registerBillingWebhook } from "../billing-router";
 import { registerConnectorOAuthRoutes } from "../connector-oauth-router";
 import { registerGdprRoutes } from "../gdpr-router";
 import { assertProductionReadyOrNoop } from "./production-guard";
+import { csrfMiddleware, generateCsrfToken, clearCsrfToken } from "./csrf";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {
@@ -67,6 +68,10 @@ async function startServer() {
   // Configure body parser with larger size limit for file uploads
   app.use(express.json({ limit: "50mb" }));
   app.use(express.urlencoded({ limit: "50mb", extended: true }));
+
+  // CSRF protection for state-changing requests (applied after body parsing so
+  // req.body is available for tRPC procedure inspection)
+  app.use(csrfMiddleware);
   // Liveness: is the process alive? Deliberately checks nothing external — a database
   // blip must not restart every pod at once and turn a recoverable outage into a
   // thundering herd. This is what the old /api/health actually was; it just claimed more.

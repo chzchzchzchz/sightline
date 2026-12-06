@@ -15,7 +15,7 @@
  *     — vendor redirects here after the user authorizes
  */
 
-import { Express, Request, Response } from "express";
+import { Express, Request, Response, NextFunction } from "express";
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
 import { router, protectedProcedure, adminProcedure } from "./_core/trpc";
@@ -28,6 +28,7 @@ import {
   revokeConnector,
 } from "./_core/connector-oauth";
 import { assertOrgAllowed } from "./_core/tenancy";
+import { getStore } from "./_core/shared-store";
 import { getClientIP } from "./_core/security";
 import {
   logConnectorOAuthAuthorized,
@@ -90,6 +91,16 @@ export const connectorOAuthRouter = router({
  */
 export function registerConnectorOAuthRoutes(app: Express): void {
   app.get("/api/connector-oauth/callback", async (req: Request, res: Response) => {
+    // Rate limit OAuth callbacks per IP
+    const clientIP = req.socket?.remoteAddress || req.ip || "unknown";
+    const oauthStore = await getStore();
+    const count = await oauthStore.increment(`oauth-callback:${clientIP}`, 15 * 60 * 1000);
+    if (count > 20) {
+      const remaining = await oauthStore.ttl(`oauth-callback:${clientIP}`);
+      res.status(429).send("<html><body>Too many OAuth attempts. Please try again later.</body></html>");
+      return;
+    }
+
     const { provider, code, state, error } = req.query as {
       provider?: string;
       code?: string;

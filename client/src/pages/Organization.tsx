@@ -14,6 +14,9 @@ export default function Organization() {
   const utils = trpc.useUtils();
   const { data: orgData, isLoading } = trpc.org.me.useQuery();
   const { data: members, isLoading: membersLoading } = trpc.org.members.useQuery();
+  const { data: accounts, isLoading: accountsLoading } = trpc.accounts.list.useQuery(undefined, {
+    enabled: !!orgData,
+  });
 
   const [name, setName] = useState("");
   const [slug, setSlug] = useState("");
@@ -54,10 +57,6 @@ export default function Organization() {
 
   const { organization, membership, oauthProviders } = orgData;
   const isAdmin = membership?.role === "admin";
-
-  const { data: accounts, isLoading: accountsLoading } = trpc.accounts.list.useQuery(undefined, {
-    enabled: !!orgData,
-  });
 
   return (
     <div className="container max-w-4xl py-10 space-y-8">
