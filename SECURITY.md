@@ -21,16 +21,31 @@ rather stay anonymous. I read these, but I'm one person — expect days, not hou
 - `SameSite` negotiated per request: `None; Secure` over HTTPS, `Lax` over plain HTTP
 - A weak or missing `JWT_SECRET` refuses to sign in production
 - CORS hardened; rate limiting scoped to `/api`
+- CSRF protection on all state-changing mutations
 - Untrusted text (transcripts, scraped pages, pasted input, prior model output) is fenced before
   it reaches a prompt, with per-interpolation test coverage
-- `pnpm audit` clean, enforced in CI
+- `pnpm audit` clean (except 2 open Dependabot alerts being tracked), enforced in CI
 
 ## What's not
 
 - **Nobody has audited this but me.** No pentest, no third-party review, no SOC 2 anything.
-- **Single-tenant.** There is no org isolation between users of one deployment.
-- **Connectors are unproven against live paid accounts** — the clients are real and unit-tested
-  against mocked transports.
+- **Multi-tenant by design.** Every tenant table carries `orgId`, every query filters by `orgId`,
+  and `pnpm check:claims` fails the build if any query runs unscoped. A second customer on one
+  deployment cannot read or write another customer's data.
+- **Connector credentials stored per-org** — AES-256-GCM encrypted, scoped to
+  `(orgId, provider)`. A connector call for org X never sees org Y's tokens. Connectors are
+  unit-tested against mocked transports; live provider OAuth credentials must be configured
+  per-org via self-serve OAuth onboarding.
+
+## If you actually deploy it
+
+You own the deployment's security posture — TLS, network exposure, secret storage, DB access.
+
+- `DEMO_MODE=true` **bypasses authentication by design** and serves synthetic data. Never run it
+  on a public deployment, and never against real data.
+- For anything real: `DEMO_MODE=false`, a strong `JWT_SECRET`, a real `DATABASE_URL`, HTTPS in
+  front, and change or remove the seeded demo user.
+- Run `pnpm doctor` — it catches misconfigurations that otherwise fail silently.
 
 ## If you actually deploy it
 
