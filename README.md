@@ -2,11 +2,9 @@
 
 [![CI](https://github.com/chzchzchzchz/AI-CRM/actions/workflows/ci.yml/badge.svg)](https://github.com/chzchzchzchz/AI-CRM/actions/workflows/ci.yml)
 
-**An AI account-intelligence layer for B2B sales.**
+**TargetDash sits on top of your CRM and tells your reps which accounts moved, why, and exactly who to call — with evidence for every claim.**
 
-A sales rep opens this in the morning and sees which accounts moved, why they moved, and what to
-do about it — with the evidence for every claim attached. It sits on top of a CRM rather than
-replacing one.
+Built out of what I needed working as an SDR, it integrates and unifies all your data sources to surface hot accounts, flag high-intent accounts sitting unworked or going quiet, and pair deal pipeline with independent AI summaries, suggestions, email templates, cadence customization, and more; so salespeople can focus on the human touch.
 
 `React 19` · `TypeScript` · `tRPC` · `Express` · `Drizzle` · `Vite` — 731 tests, ~65k lines,
 runs with zero API keys.
