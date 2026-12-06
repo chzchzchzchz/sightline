@@ -319,7 +319,7 @@ export default function Insights() {
 
         <DataErrorBanner
           errors={[keywordsError, engagementError, buyingStagesError, sixQAPerformanceError]}
-          message="Some 6sense analytics couldn't be loaded — the Keywords, Engagement and 6QA Performance tabs below may be incomplete, not actually empty."
+          message="Some 6sense analytics data could not be loaded. Keywords, Engagement, and 6QA Performance tabs below may be incomplete."
         />
 
         {/* AI Bar */}

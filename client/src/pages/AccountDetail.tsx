@@ -251,7 +251,7 @@ export default function AccountDetailEnhanced() {
         {signalsError && (
           <div className="flex items-center gap-2 rounded-sm border border-caution/30 bg-caution-subtle px-4 py-2.5 text-sm text-caution">
             <AlertTriangle className="h-4 w-4 shrink-0" />
-            Account signals couldn't be loaded — pipeline, stakeholders and intent below may be incomplete, not actually empty.
+            Account signals could not be loaded. Pipeline, stakeholders, and intent data below may be incomplete.
           </div>
         )}
 

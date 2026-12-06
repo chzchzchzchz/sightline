@@ -246,11 +246,11 @@ function CallAnalyzerTool({ sharedReportId }: { sharedReportId: string | null })
 
   const askFollowUpMutation = trpc.tools.askTranscriptQuestion.useMutation({
     onSuccess: (data) => {
-      // `available === false` means `answer` is the "AI generation is unavailable"
-      // note, not a real answer to the question asked — this used to be set as the
+      // `available === false` means `answer` is the "AI generation failed" note,
+      // not a real answer to the question asked — this used to be set as the
       // follow-up answer regardless, reading as if the model had actually responded.
       if (data.available === false) {
-        toast.error(data.answer || 'AI generation is unavailable right now.');
+        toast.error(data.answer || 'AI generation failed. Try again.');
         setAskingFollowUp(false);
         return;
       }
@@ -1412,7 +1412,7 @@ function ContentStudioTool() {
       // content. Ignoring `available` here would show "Content generated!" and drop
       // the note into the output panel as if it were the asset the user asked for.
       if (data.available === false) {
-        toast.error(data.content || 'AI generation is unavailable right now.');
+        toast.error(data.content || 'Content generation failed. Try again.');
         return;
       }
       setGeneratedContent(data.content);

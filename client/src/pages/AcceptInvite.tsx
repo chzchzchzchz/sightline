@@ -92,7 +92,7 @@ export default function AcceptInvite() {
           <p className="font-medium">
             {preview.data && !preview.data.valid
               ? preview.data.message
-              : "We couldn't check this invitation just now."}
+              : "Invitation could not be checked right now."}
           </p>
           <p className="mt-3 text-sm text-ink-muted">
             <Link href="/login" className="text-accent underline underline-offset-2">

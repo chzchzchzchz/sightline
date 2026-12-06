@@ -88,7 +88,7 @@ export function GlobalAIChat() {
       
       setMessages(prev => [...prev, {
         role: "assistant",
-        content: result.answer || "I couldn't find relevant information for that query.",
+        content: result.answer || "I couldn't find information on that topic.",
         // The mutation resolves (no thrown error) even when no model was reachable —
         // `answer` is the outage note in that case, not a real reply. Flagged here so
         // both bubble renders below show it as a notice, not as the assistant's own words.

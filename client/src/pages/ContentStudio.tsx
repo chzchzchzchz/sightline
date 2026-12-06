@@ -299,7 +299,7 @@ export default function ContentStudio() {
         <div className="space-y-6">
           {/* Was an upload button that listed "PDFs" and "Word docs" as supported while
               its file input accepted only .txt/.md/.csv/.json/.html — a claim the code
-              could not honour. The shared component states the real formats, and shows
+              did not honour. The shared component states the real formats, and shows
               what is in the knowledge base, which is what actually grounds the content
               generated on this page. */}
           <KnowledgeBase />

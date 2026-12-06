@@ -138,7 +138,7 @@ export default function SmartSearch() {
             {searchMutation.isError && (
               <div className="rounded-sm border border-destructive/40 bg-destructive/10 p-4 text-sm text-destructive">
                 <p className="font-semibold mb-1">Search failed</p>
-                <p>{(searchMutation.error as any)?.message || "An unexpected error occurred."}</p>
+                <p>{(searchMutation.error as any)?.message || "Search failed."}</p>
               </div>
             )}
           </CardContent>

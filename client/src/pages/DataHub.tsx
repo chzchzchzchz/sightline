@@ -152,7 +152,7 @@ export default function DataHub() {
     } catch (error) {
       // e.g. ".xlsx" uploads throw a specific "export to CSV" error server-side —
       // flattening every failure into one generic message would hide that actionable
-      // reason behind advice ("try again") that can't fix a file-format problem.
+      // reason behind advice ("try again") that cannot fix a file-format problem.
       console.error('Processing error:', error);
       setStatus('error');
       const message = error instanceof Error && error.message ? error.message : 'Failed to process files. Please try again.';

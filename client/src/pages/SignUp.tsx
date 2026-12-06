@@ -54,14 +54,14 @@ export default function SignUp() {
       // landed on "We sent a 6-digit code to you@company.com" with no code ever sent
       // and no way off the screen except abandoning verification via "Do this later".
       if (!demo && res.emailSent === false) {
-        setNotice("We couldn't send a verification email right now. You can try again or verify later.");
+        setNotice("Verification email could not be sent. Try again or verify later.");
       }
       setStage("verify");
     },
     // A failed send must not strand the account: it exists and is queued for approval
     // either way, so say what happened and move on rather than looping on the form.
     onError: err => {
-      setNotice(`We couldn't send a verification email (${err.message}).`);
+      setNotice("Verification email could not be sent.");
       setStage("done");
     },
   });
@@ -84,7 +84,7 @@ export default function SignUp() {
       setNotice("");
       setStage("done");
     },
-    onError: err => setError(err.message || "Could not verify that code"),
+    onError: err => setError(err.message || "Verification code could not be verified."),
   });
 
   const resend = trpc.emailVerification.resendVerificationCode.useMutation({
@@ -95,7 +95,7 @@ export default function SignUp() {
       setNotice(
         demo || res.emailSent !== false
           ? "A new code is on its way."
-          : "We couldn't send that email right now. Please try again in a moment."
+          : "Verification email could not be sent. Try again."
       );
     },
     onError: err => setError(err.message),

@@ -134,7 +134,7 @@ export function ContextualAI({ context, accountId, contactId, placeholder }: Con
       // because that note is a non-empty, truthy string. It rendered straight into
       // the chat as if a model had actually answered the question.
       setResponse({
-        answer: result.answer || "I couldn't find relevant information.",
+        answer: result.answer || "I couldn't find information on that topic.",
         reasoning: result.reasoning,
         cached: result.cached,
         cacheHitCount: result.cacheHitCount,
@@ -142,7 +142,7 @@ export function ContextualAI({ context, accountId, contactId, placeholder }: Con
       });
     } catch (error) {
       setResponse({
-        answer: "Sorry, I encountered an error. Please try again."
+        answer: "An error occurred. Please try again."
       });
     } finally {
       setIsLoading(false);

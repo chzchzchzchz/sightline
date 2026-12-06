@@ -196,7 +196,7 @@ export default function TopAccounts() {
 
         <DataErrorBanner
           errors={[repStatsError]}
-          message="Rep stats couldn't be loaded — hot/warm/cold counts below may be incomplete."
+          message="Rep stats could not be loaded. Hot/warm/cold counts below may be incomplete."
         />
 
         {/* Tabs */}

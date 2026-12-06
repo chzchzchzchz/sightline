@@ -29,7 +29,7 @@ export default function Calls() {
       // nothing marked the object itself as a failure, so this used to render under
       // an "Analysis" heading exactly like a real one.
       if (res?.available === false) {
-        toast.error("AI generation is unavailable right now — could not analyze this call.");
+        toast.error("AI analysis failed for this call. Try again.");
         setAnalyzingId(null);
         return;
       }

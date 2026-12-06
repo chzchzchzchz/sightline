@@ -82,7 +82,7 @@ export default function SixsenseAnalytics() {
 
         <DataErrorBanner
           errors={[summaryError, buyingStagesError, engagementError, keywordsError, performanceError]}
-          message="Some 6sense analytics couldn't be loaded — the figures below may be incomplete, not actually zero."
+          message="Some 6sense analytics data could not be loaded. Figures below may be incomplete."
         />
 
         {/* 6QA headline funnel row: total → worked → gap → ready-to-buy (tonal grid, no colored stripes) */}

@@ -341,7 +341,7 @@ const AccountsEnhanced = memo(function AccountsEnhanced() {
             DataUnavailable rather than "No accounts found". */}
         <DataErrorBanner
           errors={[error, unworkedFailed ? repStatsError : null]}
-          message="Accounts couldn't be loaded, so the counts below are not your real numbers."
+          message="Accounts could not be loaded. Counts below may not reflect your actual data."
         />
 
         {/* Quick Stats - segmented, clickable intent filters */}

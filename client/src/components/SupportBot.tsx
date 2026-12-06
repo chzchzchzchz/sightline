@@ -83,13 +83,13 @@ export function SupportBot() {
         role: "assistant",
         content: gotRealAnswer
           ? response.answer
-          : `Hmm, I'm not sure about that. Reach out to ${SUPPORT_CONTACT} if you need more help!`,
+          : `I don't have an answer for that. Contact ${SUPPORT_CONTACT} for help.`
         reasoning: response.reasoning // Always store reasoning for optional viewing
       }]);
     } catch (error) {
       setMessages(prev => [...prev, {
         role: "assistant",
-        content: `Oops, something went wrong on my end. Try again or contact ${SUPPORT_CONTACT} if it keeps happening!`
+        content: `Something went wrong. Try again or contact ${SUPPORT_CONTACT} if the problem persists.`
       }]);
     }
 

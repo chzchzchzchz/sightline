@@ -212,7 +212,7 @@ export default function Home() {
 
         <DataErrorBanner
           errors={[repStatsError, topKeywordsError]}
-          message="Some dashboard data couldn't be loaded — rep-specific counts below may show workspace-wide numbers instead, and trending keywords may be missing."
+          message="Some dashboard data could not be loaded. Rep counts may show workspace-wide numbers instead of territory-specific ones, and trending keywords may be missing."
         />
 
         {/* A brand-new workspace has nothing in it, and every tile below reads as a
