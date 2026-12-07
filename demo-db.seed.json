@@ -227781,7 +227781,7 @@
   {
    "id": 1,
    "accountId": 1,
-   "name": "Northwind Logistics — TargetDash Team Rollout",
+   "name": "Northwind Logistics — Sightline Team Rollout",
    "amount": "98000.00",
    "stage": "Proposal",
    "probability": 82,
@@ -227796,7 +227796,7 @@
   {
    "id": 2,
    "accountId": 2,
-   "name": "Brightwave Health — TargetDash Starter Rollout",
+   "name": "Brightwave Health — Sightline Starter Rollout",
    "amount": "114000.00",
    "stage": "Discovery",
    "probability": 78,
@@ -227811,7 +227811,7 @@
   {
    "id": 3,
    "accountId": 3,
-   "name": "Vertex Cloud Systems — TargetDash Team Rollout",
+   "name": "Vertex Cloud Systems — Sightline Team Rollout",
    "amount": "230000.00",
    "stage": "Proposal",
    "probability": 85,
@@ -227826,7 +227826,7 @@
   {
    "id": 4,
    "accountId": 4,
-   "name": "Meridian Financial — TargetDash Starter Rollout",
+   "name": "Meridian Financial — Sightline Starter Rollout",
    "amount": "114000.00",
    "stage": "Qualification",
    "probability": 74,
@@ -227841,7 +227841,7 @@
   {
    "id": 5,
    "accountId": 5,
-   "name": "Cobalt Security — TargetDash Team Rollout",
+   "name": "Cobalt Security — Sightline Team Rollout",
    "amount": "90000.00",
    "stage": "Discovery",
    "probability": 80,
@@ -227856,7 +227856,7 @@
   {
    "id": 6,
    "accountId": 9,
-   "name": "Greenfield Energy — TargetDash Starter Rollout",
+   "name": "Greenfield Energy — Sightline Starter Rollout",
    "amount": "58000.00",
    "stage": "Qualification",
    "probability": 72,
@@ -227871,7 +227871,7 @@
   {
    "id": 7,
    "accountId": 10,
-   "name": "Pinnacle Software — TargetDash Team Rollout",
+   "name": "Pinnacle Software — Sightline Team Rollout",
    "amount": "154000.00",
    "stage": "Proposal",
    "probability": 83,
@@ -227886,7 +227886,7 @@
   {
    "id": 8,
    "accountId": 12,
-   "name": "Quantum Analytics — TargetDash Starter Rollout",
+   "name": "Quantum Analytics — Sightline Starter Rollout",
    "amount": "162000.00",
    "stage": "Qualification",
    "probability": 77,

@@ -19,7 +19,7 @@ export function timingSafeStringEqual(expected: string, provided: string): boole
 }
 
 /**
- * Security middleware for the TargetDash
+ * Security middleware for the Sightline
  * Implements rate limiting, brute force protection, and security headers
  */
 

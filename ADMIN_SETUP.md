@@ -1,6 +1,6 @@
-# TargetDash — Admin Setup & Customization Guide
+# Sightline — Admin Setup & Customization Guide
 
-Everything an admin needs to make TargetDash **yours**: branding, reps, territories, accounts, and
+Everything an admin needs to make Sightline **yours**: branding, reps, territories, accounts, and
 live integrations (Salesforce, 6sense, Clay, Gong). It's plug-n-play — the app runs on demo data
 with zero config, and you turn on each piece independently as you need it.
 
@@ -147,7 +147,7 @@ SIXSENSE_API_KEY="<key>"        # or legacy 6Sense_API
 Enriches accounts with intent score, buying stage, and segments (`server/sixsense.ts`).
 
 ### 5.3 Clay (enrichment) — **inbound webhook, verified live**
-Clay pushes enriched rows to TargetDash via its **HTTP API / webhook** action. Two endpoints:
+Clay pushes enriched rows to Sightline via its **HTTP API / webhook** action. Two endpoints:
 - `POST /api/trpc/clay.receiveAccount` — enriched accounts
 - `POST /api/trpc/clay.receiveContact` — enriched contacts
 
@@ -193,10 +193,10 @@ docker compose --profile full up     # app + persistent MySQL (set DEMO_MODE=fal
 ```
 Or without compose:
 ```bash
-docker build -t targetdash .
-docker run -p 3333:3333 targetdash                       # demo
+docker build -t sightline .
+docker run -p 3333:3333 sightline                       # demo
 docker run -p 3333:3333 -e DEMO_MODE=false \
-  -e DATABASE_URL="mysql://user:pass@host/db" targetdash # real data
+  -e DATABASE_URL="mysql://user:pass@host/db" sightline # real data
 ```
 Pass any integration env var (§5.1–5.4) with `-e` or in `docker-compose.yml`.
 

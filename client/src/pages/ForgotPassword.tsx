@@ -32,7 +32,7 @@ export default function ForgotPassword() {
       } else if (data.emailSent) {
         toast.success("Reset code sent to your email!");
       } else {
-        toast.warning("We couldn't send the email right now. You can try again in a moment.");
+        toast.warning("Reset email could not be sent. Try again.");
       }
       setStep("code");
     },

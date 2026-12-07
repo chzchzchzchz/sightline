@@ -14,7 +14,7 @@ export const ENV = {
    * VITE_APP_ID still wins when set (it is the Manus OAuth app id). The default is
    * just a stable string so sign and verify agree in the ordinary case.
    */
-  appId: process.env.VITE_APP_ID || "targetdash",
+  appId: process.env.VITE_APP_ID || "sightline",
   cookieSecret: process.env.JWT_SECRET ?? "",
   // Database URLs - automatically switches based on DEMO_MODE flag
   demoMode: process.env.DEMO_MODE === "true",

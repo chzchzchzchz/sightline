@@ -425,7 +425,7 @@ export async function invokeLLM(params: InvokeParams): Promise<InvokeResult> {
         "content-type": "application/json",
         authorization: `Bearer ${p.apiKey}`,
         ...(p.isOpenRouter
-          ? { "HTTP-Referer": "https://targetdash.app", "X-Title": "TargetDash" }
+          ? { "HTTP-Referer": "https://sightline.app", "X-Title": "Sightline" }
           : {}),
       },
       body: JSON.stringify(payloadFor(p, model)),

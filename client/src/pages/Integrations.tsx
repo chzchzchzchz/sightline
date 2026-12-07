@@ -56,7 +56,7 @@ export default function Integrations() {
   const testWebhook = async (key: StatusKey) => {
     const url = urls[key]?.trim();
     if (!url) { toast.error("Paste a webhook URL to test"); return; }
-    const text = "✅ TargetDash test — your integration works!";
+    const text = "✅ Sightline test — your integration works!";
     try {
       // Google Chat had no branch here at all — it fell into the trailing `else`
       // and silently called the Teams connector against whatever URL the user

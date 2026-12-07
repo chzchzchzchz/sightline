@@ -1,4 +1,4 @@
-# TargetDash — Plug-n-Play Setup
+# Sightline — Plug-n-Play Setup
 
 Three tiers, each works with **zero paid API keys**. A brand-new user can run the whole thing on
 demo data with free local AI.

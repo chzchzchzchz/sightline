@@ -1,5 +1,5 @@
 ---
-name: TargetDash
+name: Sightline
 description: AI prospect-intelligence layer for B2B sales — a dark, data-dense command surface where every signal is real.
 colors:
   canvas: "oklch(0.155 0.004 265)"
@@ -91,13 +91,13 @@ components:
     padding: "2px 8px"
 ---
 
-# Design System: TargetDash
+# Design System: Sightline
 
 ## 1. Overview
 
 **Creative North Star: "The Signal Room"**
 
-TargetDash is the quiet room where the noise drops away and the one signal that matters lights up. It is an instrument, not a poster — a rep opens it mid-workflow to see what's moving and what to do, then acts. The canvas is a lifted near-black (`oklch(0.155)`, deliberately not pure black) so that data, not chrome, carries the color: an accent on the live action, an amber risk, a red loss. Depth comes from tonal layering plus a hairline, never from decoration. The personality is sharp, modern, and powerful — cutting-edge without a single gimmick, premium through precision rather than ornament. It ships a light theme of equal quality, because half the people who open a CRM at 9am are not in a dark room.
+Sightline is the quiet room where the noise drops away and the one signal that matters lights up. It is an instrument, not a poster — a rep opens it mid-workflow to see what's moving and what to do, then acts. The canvas is a lifted near-black (`oklch(0.155)`, deliberately not pure black) so that data, not chrome, carries the color: an accent on the live action, an amber risk, a red loss. Depth comes from tonal layering plus a hairline, never from decoration. The personality is sharp, modern, and powerful — cutting-edge without a single gimmick, premium through precision rather than ornament. It ships a light theme of equal quality, because half the people who open a CRM at 9am are not in a dark room.
 
 It explicitly rejects two things. It is not the generic SaaS dashboard: the sea of identical icon-heading-text cards, interchangeable and forgettable. And it is not Salesforce-style enterprise clutter: grey chrome, endless tabs, everything-configurable-and-nothing-clear. Every screen commits to a point of view — one lead action, one clear hierarchy — because the product's whole promise is judgment, not a data dump.
 

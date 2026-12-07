@@ -1,8 +1,8 @@
-# TargetDash
+# Sightline
 
 [![CI](https://github.com/chzchzchzchz/AI-CRM/actions/workflows/ci.yml/badge.svg)](https://github.com/chzchzchzchz/AI-CRM/actions/workflows/ci.yml)
 
-**TargetDash sits on top of your CRM and tells your reps which accounts moved, why, and exactly who to call — with evidence for every claim.**
+**Sightline sits on top of your CRM and tells your reps which accounts moved, why, and exactly who to call — with evidence for every claim.**
 
 Built out of what I needed working as an SDR, it integrates and unifies all your data sources to surface hot accounts, flag high-intent accounts sitting unworked or going quiet, and pair deal pipeline with independent AI summaries, suggestions, email templates, cadence customization, and more; so salespeople can focus on the human touch.
 
@@ -87,8 +87,7 @@ out against the account's data.</sub>
 
 ## How this was built
 
-A personal project, written largely by AI coding agents — Manus early on, Claude Code since —
-under my direction. `git log --format='%an' | sort | uniq -c` shows the split.
+A personal project, written largely by AI coding agents — Manus early on, Claude Code since — under my direction. `git log --format='%an' | sort | uniq -c` shows the split.
 
 The verification is the part I'd point at. `pnpm check:claims` asserts this README against the
 code and the seed data and fails the build when a figure drifts; `pnpm gate` walks every route in
@@ -132,7 +131,7 @@ territories, branding, and live connectors.
 
 ## Architecture
 
-TargetDash sits between the rep and the system of record:
+Sightline sits between the rep and the system of record:
 
 ```text
 ┌─────────────────────────────────────────────┐

@@ -337,7 +337,7 @@ export async function pagerdutyTrigger(
     const res = await post("https://events.pagerduty.com/v2/enqueue", {
       routing_key: routingKey,
       event_action: "trigger",
-      payload: { summary, source: "TargetDash", severity: "info" },
+      payload: { summary, source: "Sightline", severity: "info" },
     });
     const json: any = await res.json().catch(() => ({}));
     return { ok: res.ok, status: res.status, id: json?.dedup_key, error: res.ok ? undefined : JSON.stringify(json) };

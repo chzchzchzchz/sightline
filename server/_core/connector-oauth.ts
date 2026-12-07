@@ -116,7 +116,7 @@ export function oauthBaseUrl(): string {
     process.env.VITE_APP_URL ||
     (process.env.NODE_ENV === "production"
       ? process.env.PUBLIC_BASE_URL ||
-        "https://api.targetdash.example.com"
+        "https://api.sightline.example.com"
       : `http://localhost:${process.env.PORT || 3333}`)
   );
 }

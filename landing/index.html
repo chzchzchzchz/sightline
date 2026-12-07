@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>TargetDash — The AI layer that makes Salesforce actually useful</title>
-<meta name="description" content="TargetDash sits on top of Salesforce: auto-captures signals, enriches contacts with zero data entry, and gives reps the Next Best Action in plain English." />
+<title>Sightline — The AI layer that makes Salesforce actually useful</title>
+<meta name="description" content="Sightline sits on top of Salesforce: auto-captures signals, enriches contacts with zero data entry, and gives reps the Next Best Action in plain English." />
 <style>
   :root{
     --bg:#0b0d17; --bg2:#11142400; --panel:#141829; --panel2:#1b2138;
@@ -64,13 +64,13 @@
 <body>
 <div class="wrap">
   <nav>
-    <div class="logo">🎯 Target<span>Dash</span></div>
+    <div class="logo">🎯 Sight<span>line</span></div>
     <a class="nav-cta" href="#access">Get early access</a>
   </nav>
 
   <header class="hero">
     <div class="pill">AI prospect-relationship layer for Salesforce</div>
-    <h1>Salesforce is a dumb spreadsheet.<br><span class="hl">TargetDash makes it think.</span></h1>
+    <h1>Salesforce is a dumb spreadsheet.<br><span class="hl">Sightline makes it think.</span></h1>
     <p class="sub">Auto-captures signals from every channel, enriches contacts with <b>zero manual entry</b>, and tells your reps the Next Best Action in plain English. Sits on top of Salesforce — no rip-and-replace.</p>
     <div class="cta-row">
       <a class="btn btn-primary" id="demoBtn" href="#access">▶ Try the live demo</a>
@@ -99,9 +99,9 @@
 
 <section><div class="wrap">
   <div class="eyebrow">Side by side</div>
-  <h2>Salesforce alone vs. Salesforce + TargetDash</h2>
+  <h2>Salesforce alone vs. Salesforce + Sightline</h2>
   <table>
-    <tr><th>Capability</th><th>Salesforce alone</th><th>+ TargetDash</th></tr>
+    <tr><th>Capability</th><th>Salesforce alone</th><th>+ Sightline</th></tr>
     <tr><td>AI architecture</td><td class="no">Bolt-on (Einstein)</td><td class="yes">Native layer, every touchpoint</td></tr>
     <tr><td>Data entry</td><td class="no">Manual — reps hate it</td><td class="yes">Zero (auto-capture)</td></tr>
     <tr><td>Signal detection</td><td class="no">Basic lead scoring</td><td class="yes">Multi-channel AI intent</td></tr>
@@ -130,7 +130,7 @@
   <div class="eyebrow">Why I built it</div>
   <div class="story">
     <p>"I was at an enterprise B2B company building their sales stack. We had 14,000+ contacts and every tool money could buy — and reps <b>still</b> hated the CRM because it needed humans to keep it alive."</p>
-    <p>"Reps don't need a new CRM. They need a <b>prospect relationship layer</b> on top of the one they have that actually makes it useful. So I built TargetDash."</p>
+    <p>"Reps don't need a new CRM. They need a <b>prospect relationship layer</b> on top of the one they have that actually makes it useful. So I built Sightline."</p>
   </div>
 </div></section>
 
@@ -145,12 +145,12 @@
   <div class="note">⚙ One edit before deploying: set <code>DEMO_URL</code>, <code>FORMSPREE</code>, and <code>EMAIL</code> in the CONFIG block at the bottom of this file. Until then, the form falls back to a pre-filled email to you.</div>
 </div></div>
 
-<footer>© 2026 TargetDash · The AI layer that makes Salesforce actually useful · built by @chzchzchzchz</footer>
+<footer>© 2026 Sightline · The AI layer that makes Salesforce actually useful · built by @chzchzchzchz</footer>
 
 <script>
   /* ===== EDIT THESE 3 LINES, then deploy. ===== */
   const CONFIG = {
-    DEMO_URL:  "",                        // your live demo link (e.g. https://targetdash.com)
+    DEMO_URL:  "",                        // your live demo link (e.g. https://sightline.com)
     FORMSPREE: "",                        // free formspree.io endpoint, e.g. https://formspree.io/f/abc
     EMAIL:     "you@example.com"          // where leads should land if FORMSPREE is blank
   };
@@ -171,16 +171,16 @@
       if (CONFIG.FORMSPREE) {
         await fetch(CONFIG.FORMSPREE, {
           method:"POST", headers:{"Accept":"application/json","Content-Type":"application/json"},
-          body: JSON.stringify({ email, source:"targetdash-landing" })
+          body: JSON.stringify({ email, source:"sightline-landing" })
         });
       } else {
         window.location.href = "mailto:" + CONFIG.EMAIL +
-          "?subject=TargetDash%20early%20access&body=" + encodeURIComponent("Lead email: " + email);
+          "?subject=Sightline%20early%20access&body=" + encodeURIComponent("Lead email: " + email);
       }
       form.style.display = "none";
       okMsg.style.display = "block";
     } catch (err) {
-      window.location.href = "mailto:" + CONFIG.EMAIL + "?subject=TargetDash%20early%20access&body=" + encodeURIComponent("Lead email: " + email);
+      window.location.href = "mailto:" + CONFIG.EMAIL + "?subject=Sightline%20early%20access&body=" + encodeURIComponent("Lead email: " + email);
     }
   });
 </script>

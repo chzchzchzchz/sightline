@@ -1,6 +1,6 @@
 # Native Integrations
 
-TargetDash ships **real, native connectors** to the tools B2B sales teams use. Every
+Sightline ships **real, native connectors** to the tools B2B sales teams use. Every
 connector is a thin, real HTTP client against the vendor's documented API
 (`server/integrations/connectors.ts`), exposed over tRPC under `integrations.*`, and
 **feature-flagged by env** — if a key/URL isn't set the connector reports
@@ -71,7 +71,7 @@ HubSpot/Notion/Linear/Intercom you paste a private-app token / API key. Set them
 
 ## Wiring an automation
 
-Typical flow: TargetDash detects a hot lead → `integrations.slackNotify` pings your
+Typical flow: Sightline detects a hot lead → `integrations.slackNotify` pings your
 `#sales` channel and `integrations.sendWebhook` fires a Zap that creates a task in your
 PM tool. Inbound: Clay POSTs enrichment back to `clay.receiveAccount`, which writes it
 into the posting organization's accounts. `zapier.webhook` is secret-verified and

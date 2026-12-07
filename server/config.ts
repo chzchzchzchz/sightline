@@ -116,7 +116,7 @@ function deploymentConfig(): CompanyConfig {
       if (process.env.COMPANY_COMPETITORS) cachedConfig.competitors = process.env.COMPANY_COMPETITORS;
 
       // Branding / support / reps (config file value -> env override -> sensible default)
-      cachedConfig.productName = process.env.PRODUCT_NAME || cachedConfig.productName || 'TargetDash';
+      cachedConfig.productName = process.env.PRODUCT_NAME || cachedConfig.productName || 'Sightline';
       cachedConfig.supportContact = process.env.SUPPORT_CONTACT || cachedConfig.supportContact || 'your admin';
       cachedConfig.emailDomain = process.env.COMPANY_EMAIL_DOMAIN || cachedConfig.emailDomain || 'demo.example.com';
       if (!Array.isArray(cachedConfig.reps) || cachedConfig.reps.length === 0) {
@@ -136,7 +136,7 @@ function deploymentConfig(): CompanyConfig {
       keyDifferentiators: ['AI-first'],
       targetCustomers: 'Enterprise',
       competitors: 'Traditional CRMs',
-      productName: 'TargetDash',
+      productName: 'Sightline',
       supportContact: 'your admin',
       emailDomain: 'demo.example.com',
       reps: DEFAULT_DEMO_REPS,

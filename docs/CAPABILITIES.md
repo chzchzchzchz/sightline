@@ -8,18 +8,27 @@ Every backend capability, and whether anything in the product actually reaches i
 
 | | Count |
 |---|---|
-| Procedures total | 155 |
-| Reachable from the UI | 129 |
+| Procedures total | 175 |
+| Reachable from the UI | 147 |
 | External by design (webhooks, probes, connector actions) | 23 |
-| **Built but not routed anywhere** | **0** |
+| **Built but not routed anywhere** | **2** |
 | ↳ exempted from that zero (maps in `server/inventory.ts`, plus the `integrations.*` rule) | 26 |
 | ↳ of those, called only by unreachable client code | 0 |
 | Superseded by a live capability (kept, not a to-do) | 3 |
-| App routes | 36 |
-| Client modules unreachable from `main.tsx` | 9 |
+| App routes | 40 |
+| Client modules unreachable from `main.tsx` | 7 |
 | Integration connectors | 24 |
 
 "Reachable" is decided by walking the import graph from `client/src/main.tsx`, not by grepping for the procedure name. The difference is not academic: a component can call a procedure perfectly while nothing in the product renders that component, in which case the procedure is dead and a text search says otherwise.
+
+## Built but not routed
+
+Real, working code with no path to it from the product. Each line is either something to wire up or something to retire — it should not stay in this list indefinitely.
+
+| Procedure | Access | Defined in | Called by (unreachable) |
+|---|---|---|---|
+| `gdpr.export` | protected | `server/gdpr-router.ts` | — |
+| `gdpr.delete` | admin | `server/gdpr-router.ts` | — |
 
 ## Superseded
 
@@ -35,7 +44,7 @@ Working code that nothing calls because something better does the same job. Not 
 
 These files compile and typecheck, but no import chain leads to them from `main.tsx`, so no user can reach them. They are the reason a procedure can look wired while being dead.
 
-### Unused primitives (9)
+### Unused primitives (7)
 
 Design-system parts with no current consumer. Not drift — a library is allowed to be wider than today's screens — but nothing here is exercised, so treat it as untested until something imports it.
 
@@ -44,16 +53,14 @@ Design-system parts with no current consumer. Not drift — a library is allowed
 - `components/ui/command.tsx`
 - `components/ui/popover.tsx`
 - `components/ui/scroll-area.tsx`
-- `components/ui/separator.tsx`
 - `components/ui/switch.tsx`
-- `components/ui/table.tsx`
 - `hooks/useMobile.tsx`
 
 ## Reachable from the UI
 
 | Procedure | Called from |
 |---|---|
-| `accounts.list` | `components/GlobalSearch.tsx`, `pages/AITools.tsx`, `pages/Accounts.tsx`, `pages/Contacts.tsx`, `pages/Home.tsx`, `pages/Insights.tsx`, `pages/Opportunities.tsx`, `pages/Outreach.tsx`, `pages/TopAccounts.tsx` |
+| `accounts.list` | `components/GlobalSearch.tsx`, `pages/AITools.tsx`, `pages/Accounts.tsx`, `pages/Contacts.tsx`, `pages/Home.tsx`, `pages/Insights.tsx`, `pages/Opportunities.tsx`, `pages/Organization.tsx`, `pages/Outreach.tsx`, `pages/TopAccounts.tsx` |
 | `accounts.getById` | `pages/AccountDetail.tsx`, `pages/ContactDetail.tsx` |
 | `accounts.getStats` | `pages/Contacts.tsx`, `pages/Insights.tsx` |
 | `accounts.getTimeline` | `pages/AccountDetail.tsx` |
@@ -78,6 +85,11 @@ Design-system parts with no current consumer. Not drift — a library is allowed
 | `auth.login` | `pages/Login.tsx` |
 | `auth.loginVerify` | `pages/Login.tsx` |
 | `auth.requestAccess` | `pages/RequestAccess.tsx` |
+| `billing.status` | `pages/Billing.tsx` |
+| `billing.checkout` | `pages/Billing.tsx` |
+| `billing.portal` | `pages/Billing.tsx` |
+| `billing.meter` | `pages/Billing.tsx` |
+| `billing.check` | `pages/Billing.tsx` |
 | `bulkInsights.generateForTopLeads` | `pages/BulkInsights.tsx` |
 | `companyProfile.get` | `components/CompanyProfile.tsx` |
 | `companyProfile.save` | `components/CompanyProfile.tsx` |
@@ -85,6 +97,10 @@ Design-system parts with no current consumer. Not drift — a library is allowed
 | `connectorCredentials.fields` | `components/ConnectorCredentials.tsx` |
 | `connectorCredentials.save` | `components/ConnectorCredentials.tsx` |
 | `connectorCredentials.revoke` | `components/ConnectorCredentials.tsx` |
+| `connectorOAuth.status` | `pages/ConnectorOAuth.tsx` |
+| `connectorOAuth.authorize` | `pages/ConnectorOAuth.tsx` |
+| `connectorOAuth.connected` | `pages/ConnectorOAuth.tsx` |
+| `connectorOAuth.revoke` | `pages/ConnectorOAuth.tsx` |
 | `csvProcessor.getTemplateInfo` | `pages/CsvProcessor.tsx` |
 | `csvProcessor.analyzeAndMap` | `pages/CsvProcessor.tsx` |
 | `csvProcessor.processData` | `pages/CsvProcessor.tsx` |
@@ -124,6 +140,12 @@ Design-system parts with no current consumer. Not drift — a library is allowed
 | `opportunities.list` | `pages/Home.tsx`, `pages/Opportunities.tsx` |
 | `opportunities.upsert` | `pages/Opportunities.tsx` |
 | `opportunities.aiScore` | `pages/Opportunities.tsx` |
+| `org.me` | `pages/Organization.tsx` |
+| `org.members` | `pages/Organization.tsx` |
+| `org.update` | `pages/Organization.tsx` |
+| `org.switch` | `pages/Organization.tsx` |
+| `org.seedDemoData` | `pages/Organization.tsx` |
+| `org.resetDemoData` | `pages/Organization.tsx` |
 | `outreach.generateEmail` | `components/FollowUpDialog.tsx`, `pages/Outreach.tsx` |
 | `outreach.refineEmail` | `pages/Outreach.tsx` |
 | `people.getById` | `pages/ContactDetail.tsx` |
@@ -154,6 +176,9 @@ Design-system parts with no current consumer. Not drift — a library is allowed
 | `sixsenseAnalytics.getKeywords` | `pages/Home.tsx`, `pages/Insights.tsx`, `pages/SixsenseAnalytics.tsx` |
 | `sixsenseAnalytics.get6QAPerformance` | `pages/Insights.tsx`, `pages/SixsenseAnalytics.tsx` |
 | `sixsenseAnalytics.getSummary` | `pages/SixsenseAnalytics.tsx` |
+| `sso.config` | `pages/SSOConfig.tsx` |
+| `sso.configure` | `pages/SSOConfig.tsx` |
+| `sso.loginUrl` | `pages/SSOConfig.tsx` |
 | `tools.uploadDocument` | `components/KnowledgeBase.tsx` |
 | `tools.getDocuments` | `components/KnowledgeBase.tsx` |
 | `tools.deleteDocument` | `components/KnowledgeBase.tsx` |
@@ -252,6 +277,10 @@ Not called by our UI, and should not be — these are entry points for other sys
 | `/lead-processor` | `LeadProcessor` |
 | `/webinar-generator` | `WebinarGenerator` |
 | `/security` | `Security` |
+| `/organization` | `Organization` |
+| `/sso-config` | `SSOConfig` |
+| `/billing` | `Billing` |
+| `/connector-oauth` | `ConnectorOAuth` |
 | `/404` | `NotFound` |
 
 ## Integration connectors
