@@ -1,5 +1,5 @@
 /**
- * Project Antigravity — Error sanitization.
+ * Sightline — Error sanitization.
  *
  * Error messages sent to the client must never leak internal implementation
  * details (stack traces, file paths, database schema, environment variables,

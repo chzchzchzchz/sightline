@@ -1,5 +1,5 @@
 /**
- * Project Antigravity — Extended audit events for enterprise operations.
+ * Sightline — Extended audit events for enterprise operations.
  *
  * Every security-relevant action in the multi-tenant, SSO, OAuth, and billing
  * surfaces is recorded here with orgId, actor, IP, and user agent. These are

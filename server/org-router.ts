@@ -1,5 +1,5 @@
 /**
- * Project Antigravity — Organization management API.
+ * Sightline — Organization management API.
  *
  * Multi-tenant self-serve: create, list, and update the organization a signed-in
  * user belongs to. Every query is scoped to ctx.orgId, so one customer can never

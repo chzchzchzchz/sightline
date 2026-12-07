@@ -1,5 +1,5 @@
 /**
- * Project Antigravity — Self-serve connector OAuth onboarding.
+ * Sightline — Self-serve connector OAuth onboarding.
  *
  * tRPC procedures + Express routes for letting an organization's admin connect
  * their own vendor accounts through OAuth.

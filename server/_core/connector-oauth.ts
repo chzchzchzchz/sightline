@@ -1,5 +1,5 @@
 /**
- * Project Antigravity — Self-serve connector OAuth onboarding.
+ * Sightline — Self-serve connector OAuth onboarding.
  *
  * Lets an organization's admin connect their OWN vendor accounts (Salesforce,
  * 6sense, Gong, etc.) through OAuth, instead of relying on deployment-level

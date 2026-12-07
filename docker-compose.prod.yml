@@ -1,4 +1,4 @@
-# Project Antigravity — Production docker-compose
+# Sightline — Production docker-compose
 # Use for single-host production deployments.
 # Required environment variables (set in .env.production):
 #   DATABASE_URL, JWT_SECRET, CREDENTIALS_KEY, STRIPE_*, PUBLIC_BASE_URL

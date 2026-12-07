@@ -106,14 +106,18 @@ if (OWN_SERVER) {
 const browser = await chromium.launch(CHROME ? { executablePath: CHROME } : {});
 const page = await browser.newPage({ viewport: { width: 1600, height: 1000 } });
 
-await page.goto(`${BASE}/login`, { waitUntil: "domcontentloaded" });
-await page.waitForTimeout(1500);
+await page.goto(`${BASE}/signup`, { waitUntil: "networkidle" });
+await page.waitForSelector('input[type="email"]', { timeout: 15000 });
 await page.fill('input[type="email"]', process.env.SHOTS_EMAIL || "demo@ai-crm.com");
 await page.fill('input[type="password"]', process.env.SHOTS_PASSWORD || "DemoPass123!");
 await page.click('button[type="submit"]');
 await page.waitForTimeout(3000);
-if (page.url().includes("/login")) {
-  console.error("\n  ✘ screenshots: could not sign in\n");
+const afterUrl = page.url();
+const bodyText = await page.evaluate(() => document.body.innerText || "");
+console.log(`  URL after submit: ${afterUrl}`);
+console.log(`  Body text: ${bodyText.slice(0, 300)}`);
+if (page.url().includes("/signup") || page.url().includes("/login")) {
+  console.error("\n  ✘ screenshots: could not sign up/in\n");
   await browser.close();
   if (server) try { process.kill(-server.pid); } catch {}
   process.exit(1);

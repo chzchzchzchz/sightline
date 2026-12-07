@@ -1,5 +1,5 @@
 /**
- * MCP server for AI-CRM — exposes CRM data to any MCP-speaking agent over stdio.
+ * MCP server for Sightline — exposes CRM data to any MCP-speaking agent over stdio.
  *
  * Run: pnpm mcp
  *
@@ -211,7 +211,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
 
 async function main() {
   await server.connect(new StdioServerTransport());
-  console.error(`AI-CRM MCP server on stdio → ${TRPC_URL}`);
+  console.error(`Sightline MCP server on stdio → ${TRPC_URL}`);
   if (!SESSION && process.env.DEMO_MODE !== 'true') {
     console.error(
       '[mcp] No MCP_SESSION_COOKIE and DEMO_MODE is not true — every tool will return 401.'

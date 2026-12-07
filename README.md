@@ -1,6 +1,6 @@
 # Sightline
 
-[![CI](https://github.com/chzchzchzchz/AI-CRM/actions/workflows/ci.yml/badge.svg)](https://github.com/chzchzchzchz/AI-CRM/actions/workflows/ci.yml)
+[![CI](https://github.com/chzchzchzchz/sightline/actions/workflows/ci.yml/badge.svg)](https://github.com/chzchzchzchz/sightline/actions/workflows/ci.yml)
 
 **Sightline sits on top of your CRM and tells your reps which accounts moved, why, and exactly who to call — with evidence for every claim.**
 
@@ -10,7 +10,7 @@ Built out of what I needed working as an SDR, it integrates and unifies all your
 runs with local or cloud models.
 
 ```bash
-git clone https://github.com/chzchzchzchz/AI-CRM.git && cd AI-CRM
+git clone https://github.com/chzchzchzchz/sightline.git && cd sightline
 pnpm install && cp .env.example .env && pnpm dev    # → http://localhost:3333
 ```
 
@@ -241,4 +241,4 @@ data. See [`SECURITY.md`](SECURITY.md).
 MIT — see [LICENSE](LICENSE). Use any part of it.
 
 Questions, bugs, or suggestions: [mohssinechazi@gmail.com](mailto:mohssinechazi@gmail.com) or open
-an [issue](https://github.com/chzchzchzchz/AI-CRM/issues).
+an [issue](https://github.com/chzchzchzchz/sightline/issues).

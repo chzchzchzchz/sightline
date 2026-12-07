@@ -2,7 +2,7 @@
 
 ## Reporting something
 
-If you find a vulnerability, please do not open a public issue. Report it through GitHub Security Advisories ([Security → Report a vulnerability](https://github.com/chzchzchzchz/AI-CRM/security/advisories/new)) or email mohssinechazi@gmail.com. Reports are read and credited unless you request anonymity.
+If you find a vulnerability, please do not open a public issue. Report it through GitHub Security Advisories ([Security → Report a vulnerability](https://github.com/chzchzchzchz/sightline/security/advisories/new)) or email mohssinechazi@gmail.com. Reports are read and credited unless you request anonymity.
 
 ## Security controls
 

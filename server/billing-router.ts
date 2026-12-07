@@ -1,5 +1,5 @@
 /**
- * Project Antigravity — Stripe billing API.
+ * Sightline — Stripe billing API.
  *
  * Self-serve subscription and metered billing for organizations.
  *

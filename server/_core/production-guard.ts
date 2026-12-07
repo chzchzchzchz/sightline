@@ -1,5 +1,5 @@
 /**
- * Project Antigravity — Production startup guard.
+ * Sightline — Production startup guard.
  *
  * Refuses to start in production with configuration that would endanger customer data.
  * Every check here is a "fail closed" control: the operator must fix the value before

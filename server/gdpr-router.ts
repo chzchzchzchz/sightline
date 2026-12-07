@@ -1,5 +1,5 @@
 /**
- * Project Antigravity — GDPR data subject rights endpoint.
+ * Sightline — GDPR data subject rights endpoint.
  *
  * Enterprise customers need to comply with GDPR/CCPA data subject requests:
  *  - Right to access (export all personal data)

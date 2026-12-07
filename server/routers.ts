@@ -308,7 +308,7 @@ export const appRouter = router({
         // Email addresses are case-insensitive (RFC 5321's local-part is technically
         // case-sensitive, but no real mail provider treats it that way, and every other
         // check in this app already assumes one address = one identity). Normalize once
-        // here so the dup check and the stored value agree — "DEMO@AI-CRM.COM" used to
+        // here so the dup check and the stored value agree — "demo@sightline.com" used to
         // pass this check and create a second account for an address that already had
         // one, confirmed live against demo@ai-crm.com.
         const normalizedEmail = input.email.trim().toLowerCase();

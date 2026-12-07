@@ -1,5 +1,5 @@
 /**
- * Project Antigravity — SAML/SSO routes.
+ * Sightline — SAML/SSO routes.
  *
  * Express routes (not tRPC — IdPs POST XML forms, not JSON):
  *

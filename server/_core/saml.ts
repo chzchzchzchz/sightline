@@ -1,5 +1,5 @@
 /**
- * Project Antigravity — SAML/SSO authentication.
+ * Sightline — SAML/SSO authentication.
  *
  * Enterprise single sign-on via SAML 2.0 (Okta, Microsoft Entra ID, OneLogin, etc.).
  *

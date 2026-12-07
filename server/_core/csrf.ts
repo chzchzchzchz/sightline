@@ -1,5 +1,5 @@
 /**
- * Project Antigravity — CSRF protection.
+ * Sightline — CSRF protection.
  *
  * Same-origin protection for state-changing mutations. tRPC procedures that
  * mutate data (signup, login, billing checkout, connector OAuth, org updates,

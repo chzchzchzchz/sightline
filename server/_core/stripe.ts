@@ -1,5 +1,5 @@
 /**
- * Project Antigravity — Stripe billing integration.
+ * Sightline — Stripe billing integration.
  *
  * Seat-based and usage-based metering for self-serve organizations.
  *
