@@ -1,0 +1,357 @@
+<title>Sightline — AI Account Intelligence (Case Study)</title>
+<style>
+  :root {
+    --ink: #0B0F14;
+    --surface: #131A22;
+    --surface-2: #1B242E;
+    --line: #263341;
+    --text: #E6EDF3;
+    --text-dim: #93A4B5;
+    --signal: #22D3EE;
+    --verified: #34D399;
+    --warn: #F5A524;
+    --danger: #F87171;
+    --shadow: 0 1px 0 rgba(255,255,255,.03) inset;
+
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+    --spine: 68ch;
+    --wide: 1180px;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --ink: #F2F5F8; --surface: #FFFFFF; --surface-2: #E9EFF4; --line: #CBD8E3;
+      --text: #0E1620; --text-dim: #55697C;
+      --signal: #0E7490; --verified: #047857; --warn: #B45309; --danger: #B91C1C;
+      --shadow: none;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ink: #0B0F14; --surface: #131A22; --surface-2: #1B242E; --line: #263341;
+    --text: #E6EDF3; --text-dim: #93A4B5;
+    --signal: #22D3EE; --verified: #34D399; --warn: #F5A524; --danger: #F87171;
+  }
+  :root[data-theme="light"] {
+    --ink: #F2F5F8; --surface: #FFFFFF; --surface-2: #E9EFF4; --line: #CBD8E3;
+    --text: #0E1620; --text-dim: #55697C;
+    --signal: #0E7490; --verified: #047857; --warn: #B45309; --danger: #B91C1C;
+    --shadow: none;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--ink); color: var(--text);
+    font-family: var(--sans); font-size: 17px; line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .spine { max-width: var(--spine); margin-inline: auto; padding-inline: 24px; }
+  .wide  { max-width: var(--wide);  margin-inline: auto; padding-inline: 24px; }
+
+  h1, h2, h3 { font-family: var(--mono); text-wrap: balance; letter-spacing: -0.02em; line-height: 1.15; }
+  h1 { font-size: clamp(2rem, 5.2vw, 3.1rem); font-weight: 600; margin: 0 0 .5rem; }
+  h2 { font-size: clamp(1.35rem, 2.6vw, 1.7rem); font-weight: 600; margin: 0 0 .75rem; }
+  h3 { font-size: 1.05rem; font-weight: 600; margin: 0 0 .35rem; letter-spacing: -0.01em; }
+  p  { margin: 0 0 1rem; }
+  a  { color: var(--signal); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; border-radius: 3px; }
+
+  /* Eyebrow states a real fact about the section, not a decorative number. */
+  .eyebrow {
+    font-family: var(--mono); font-size: .72rem; letter-spacing: .09em; text-transform: uppercase;
+    color: var(--text-dim); margin: 0 0 .5rem;
+  }
+
+  header.masthead { border-bottom: 1px solid var(--line); padding: 88px 0 40px; }
+  .lede { font-size: 1.18rem; color: var(--text-dim); max-width: 60ch; }
+
+  /* The signature device: a claim, then the evidence it rests on — the product's own
+     grammar applied to the document that describes it. */
+  .evidence {
+    font-family: var(--mono); font-size: .8rem; line-height: 1.55;
+    color: var(--text-dim); border-left: 1px solid var(--verified);
+    padding: .25rem 0 .25rem .75rem; margin: -.35rem 0 1.15rem;
+  }
+  .evidence b { color: var(--verified); font-weight: 600; }
+
+  section { padding: 52px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: 0; }
+
+  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 28px 0 8px; }
+  .metric { background: var(--surface); padding: 16px 18px; }
+  .metric .n { font-family: var(--mono); font-size: 1.6rem; font-variant-numeric: tabular-nums; letter-spacing: -.02em; color: var(--signal); }
+  .metric .k { font-size: .78rem; color: var(--text-dim); }
+
+  figure { margin: 32px 0 8px; }
+  figure img {
+    display: block; width: 100%; height: auto;
+    border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow);
+  }
+  figcaption { font-size: .88rem; color: var(--text-dim); margin-top: 10px; max-width: 72ch; }
+  figcaption strong { color: var(--text); font-weight: 600; }
+
+  ul.clean { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: .6rem; }
+  ul.clean li { padding-left: 1.1rem; position: relative; }
+  ul.clean li::before { content: "—"; position: absolute; left: 0; color: var(--text-dim); font-family: var(--mono); }
+
+  .findings { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .finding { background: var(--surface); padding: 16px 18px; display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; }
+  .sev { font-family: var(--mono); font-size: .66rem; letter-spacing: .07em; text-transform: uppercase; padding: 3px 7px; border: 1px solid currentColor; white-space: nowrap; }
+  .sev.crit { color: var(--danger); }
+  .sev.high { color: var(--warn); }
+  .finding p { margin: .2rem 0 0; font-size: .93rem; color: var(--text-dim); }
+  .finding h3 { font-family: var(--sans); font-size: .97rem; }
+
+  .stack { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 20px; }
+  .chip { font-family: var(--mono); font-size: .76rem; color: var(--text-dim); border: 1px solid var(--line); padding: 4px 9px; background: var(--surface); }
+
+  .cta { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: .85rem;
+         border: 1px solid var(--signal); color: var(--signal); padding: 10px 16px; text-decoration: none; }
+  .cta:hover { background: color-mix(in oklab, var(--signal) 12%, transparent); }
+
+  .scroller { overflow-x: auto; }
+  footer { padding: 40px 0 72px; color: var(--text-dim); font-size: .87rem; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    figure img { transition: border-color .25s ease; }
+    figure:hover img { border-color: color-mix(in oklab, var(--signal) 45%, var(--line)); }
+  }
+</style>
+
+<header class="masthead">
+  <div class="spine">
+    <p class="eyebrow">Personal project · Case study · B2B sales intelligence · 2026</p>
+    <h1>Sightline</h1>
+    <p class="lede">
+      An account-intelligence layer that reads every sales signal a team already owns —
+      CRM records, 6sense intent, call transcripts, enrichment — and returns one grounded
+      answer: what's happening on this account, and what to do next.
+    </p>
+    <p class="evidence"><b>Thesis</b> — every number is computed in code; the model only writes judgement, and each judgement cites the signal it rests on.</p>
+    <div class="metrics">
+      <div class="metric"><div class="n">1,000</div><div class="k">companies in demo</div></div>
+      <div class="metric"><div class="n">10,023</div><div class="k">contacts</div></div>
+      <div class="metric"><div class="n">326</div><div class="k">tests passing</div></div>
+      <div class="metric"><div class="n">0</div><div class="k">known vulnerabilities</div></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="spine">
+    <p class="eyebrow">The problem</p>
+    <h2>Storage isn't intelligence</h2>
+    <p>
+      A rep opens Salesforce and sees records. They open 6sense and see a score. Neither
+      tells them which account to work this morning, or why. The judgement — the part that
+      matters — happens in the rep's head, or not at all.
+    </p>
+    <p>
+      The obvious fix is to bolt an AI summary onto the CRM, and that is where most attempts
+      quietly fail. Hand a model four thin fields and ask it for "intent signals, buying
+      signals, competitive landscape" and it will produce all three, confidently, from
+      nothing. The output reads like intelligence and is worth less than the raw record,
+      because now it is also wrong.
+    </p>
+    <p>
+      I inherited exactly that: briefs that invented sections, and a second generation that
+      over-corrected into bare facts scrubbed by roughly thirty regexes hunting hallucinations
+      after the fact.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="spine">
+    <p class="eyebrow">The approach</p>
+    <h2>Split the work by what can be trusted</h2>
+    <p>
+      Facts and judgement are different jobs, so they are done by different things. A
+      deterministic signal layer reads every stored data point and computes the numbers —
+      intent trend from the time series, seniority inferred from titles, probability-weighted
+      pipeline, open action items still outstanding from calls. No model touches them, so
+      they are always true.
+    </p>
+    <p>
+      The model receives that finished pack and writes only the interpretation: the situation,
+      why now, what to do, what could go wrong. Every item it returns must name the signal
+      behind it. Categories with no data are reported as gaps rather than filled in.
+    </p>
+    <p class="evidence"><b>Why it holds</b> — the numbers are computed by code before the model sees them, and everything the model writes is checked against that pack before it renders: a name, a dollar figure, a cited value or a document the account's data doesn't support is dropped, and a situation paragraph that fails falls back to one written by code.</p>
+  </div>
+
+  <div class="wide">
+    <figure>
+      <img src="__IMG_01__" alt="Account detail for Northwind Logistics showing intent score 92, 100% signal coverage, pipeline figures, and a 'What to do next' panel where each claim is followed by the signal it cites.">
+      <figcaption>
+        <strong>The account brief.</strong> Intent 92 and rising, 100% signal coverage across
+        ten categories, $98,000 pipeline at $80,360 weighted. Under “What to do next,” every
+        claim carries its source — <em>intent.score: 92, intent.buyingStage: Purchase</em>;
+        <em>triggers: [New VP Sales hire, Series D raise]</em> — and the recommended actions name real stakeholders and advance action
+        items that already exist on recorded calls, rather than inventing new motions.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="wide">
+    <p class="eyebrow">Working surfaces</p>
+    <h2>Built to be operated, not admired</h2>
+    <figure>
+      <img src="__IMG_03__" alt="Insights page showing the Workspace Brain summary and analytics: 1000 accounts, $21.3M open pipeline, 105 hot accounts, and intent distribution of 105 hot, 144 warm, 751 cold.">
+      <figcaption>
+        <strong>Workspace Brain.</strong> A background loop crawls the whole portfolio, computes
+        a verified snapshot, and asks the model to study it alongside everything it concluded
+        in previous cycles — so lessons accumulate instead of resetting. It surfaces things
+        nobody queried: <em>69 hot accounts have no opportunity yet.</em> The distribution
+        underneath (105 hot / 144 warm / 751 cold) is the shape of a real book of business.
+      </figcaption>
+    </figure>
+    <figure>
+      <img src="__IMG_04__" alt="Pipeline kanban board across Discovery, Validation, Proposal, Negotiation, Closed Won and Closed Lost columns, each deal card showing CRM probability beside a separate AI score.">
+      <figcaption>
+        <strong>Pipeline.</strong> $21.3M across 113 open deals. Each card shows the CRM's own
+        probability <em>beside</em> the AI score rather than blending them — an earlier version
+        rendered the AI number alone, unlabelled, which read as the deal's real close
+        probability and quietly overstated the forecast.
+      </figcaption>
+    </figure>
+    <figure>
+      <img src="__IMG_02__" alt="Accounts list showing 1,000 target accounts with intent scores, heat labels, industries, regions and employee counts.">
+      <figcaption>
+        <strong>Accounts.</strong> A thousand companies, filterable by region, industry, intent
+        band and tech stack. Most are cold and thinly enriched — which is the point: the tool
+        earns its keep by finding the few that are moving.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="spine">
+    <p class="eyebrow">Demo data</p>
+    <h2>Sparse on purpose</h2>
+    <p>
+      Seed data that gives every account a full profile makes a product demo look convincing
+      and think dishonestly — it hides the exact condition the tool exists to handle. The
+      generator models a real book of business instead: intent follows a power law, and
+      enrichment is patchy.
+    </p>
+    <div class="metrics">
+      <div class="metric"><div class="n">10%</div><div class="k">hot (intent 70+)</div></div>
+      <div class="metric"><div class="n">45%</div><div class="k">any 6sense data</div></div>
+      <div class="metric"><div class="n">42%</div><div class="k">tech stack known</div></div>
+      <div class="metric"><div class="n">15%</div><div class="k">have an opportunity</div></div>
+      <div class="metric"><div class="n">7%</div><div class="k">have call history</div></div>
+    </div>
+    <p class="evidence"><b>Deterministic</b> — seeded PRNG, so the committed dataset is reproducible rather than a one-off dump.</p>
+  </div>
+</section>
+
+<section>
+  <div class="spine">
+    <p class="eyebrow">Engineering — what the audits found</p>
+    <h2>Shipping meant proving it, not assuming it</h2>
+    <p>
+      A green build says the code compiles, not that the product works. Auditing the surface
+      properly — 34 routers, 34 pages, roughly 250 procedures — turned up 65 places where the
+      UI presented something as real that wasn't: columns read that don't exist in the schema,
+      buttons wired to nothing, stubs returning empty arrays behind a working-looking panel.
+    </p>
+    <p>
+      The security pass mattered more. These were live in a repo about to be shown to people:
+    </p>
+    <div class="findings">
+      <div class="finding">
+        <span class="sev crit">Critical</span>
+        <div>
+          <h3>Password-reset codes returned in the API response</h3>
+          <p>The endpoint generated a reset code, stored it, and handed it straight back to the caller while the mailer sat unused. Anyone could request a code for any address and read it. Now emailed; the response only echoes it in demo mode.</p>
+        </div>
+      </div>
+      <div class="finding">
+        <span class="sev high">High</span>
+        <div>
+          <h3>Brute-force lockout that never locked</h3>
+          <p>The failure counter reset on every attempt, so the five-attempt threshold was unreachable — and the lockout was only enforced by middleware not mounted on the tRPC path. Fixed both; verified it locks and clears.</p>
+        </div>
+      </div>
+      <div class="finding">
+        <span class="sev high">High</span>
+        <div>
+          <h3>No prompt-injection boundary</h3>
+          <p>Account descriptions from webhooks, call topics, uploaded CSVs and scraped search snippets were concatenated raw into prompts. Untrusted text is now fenced and labelled as data, with a trust boundary carried by the shared system prompts.</p>
+        </div>
+      </div>
+      <div class="finding">
+        <span class="sev high">High</span>
+        <div>
+          <h3>Salesforce sync erasing enriched data</h3>
+          <p>The contact SOQL never selected LinkedIn, so every sync wrote null over URLs that enrichment had found. Now preserved when the source supplies nothing.</p>
+        </div>
+      </div>
+    </div>
+    <p class="evidence" style="margin-top:1.15rem"><b>Verified</b> — 326 tests passing · production build clean · <em>pnpm audit</em> reports no known vulnerabilities across the full tree, dev included.</p>
+  </div>
+</section>
+
+<section>
+  <div class="spine">
+    <p class="eyebrow">Performance</p>
+    <h2>Scale exposed the real bottleneck</h2>
+    <p>
+      Sixteen demo accounts hide everything. At a thousand accounts and ten thousand contacts,
+      the contacts page was shipping the entire table to the browser on every load.
+    </p>
+    <div class="scroller">
+      <table style="width:100%; border-collapse:collapse; font-size:.9rem; margin:8px 0 4px;">
+        <thead>
+          <tr style="text-align:left; color:var(--text-dim); font-family:var(--mono); font-size:.74rem; text-transform:uppercase; letter-spacing:.07em;">
+            <th style="padding:8px 12px 8px 0; border-bottom:1px solid var(--line);">Query</th>
+            <th style="padding:8px 12px; border-bottom:1px solid var(--line);">Before</th>
+            <th style="padding:8px 12px; border-bottom:1px solid var(--line);">After</th>
+          </tr>
+        </thead>
+        <tbody style="font-variant-numeric: tabular-nums;">
+          <tr><td style="padding:9px 12px 9px 0; border-bottom:1px solid var(--line);">Contacts list</td><td style="padding:9px 12px; border-bottom:1px solid var(--line); color:var(--danger);">8.3 MB · 360 ms</td><td style="padding:9px 12px; border-bottom:1px solid var(--line); color:var(--verified);">1.24 MB · 139 ms</td></tr>
+          <tr><td style="padding:9px 12px 9px 0; border-bottom:1px solid var(--line);">Contact search (all 10k)</td><td style="padding:9px 12px; border-bottom:1px solid var(--line); color:var(--text-dim);">client-side only</td><td style="padding:9px 12px; border-bottom:1px solid var(--line); color:var(--verified);">171 hits · 28 ms</td></tr>
+          <tr><td style="padding:9px 12px 9px 0;">Accounts list (1,000)</td><td style="padding:9px 12px; color:var(--text-dim);">—</td><td style="padding:9px 12px; color:var(--verified);">716 KB · 25 ms</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:1rem">
+      The fix bounds the default payload but runs search server-side across the full set, so
+      no contact becomes unreachable. A related trap sat next to it: the AI prioritisation
+      endpoint fed every contact into a single prompt, which at ten thousand rows would have
+      been unusable — it now ranks by seniority and caps the set.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="spine">
+    <p class="eyebrow">Stack</p>
+    <h2>How it's built</h2>
+    <div class="stack">
+      <span class="chip">TypeScript</span><span class="chip">React 19</span><span class="chip">Vite 7</span>
+      <span class="chip">tRPC 11</span><span class="chip">Drizzle ORM</span><span class="chip">MySQL</span>
+      <span class="chip">Express</span><span class="chip">Vitest</span><span class="chip">Tailwind</span>
+    </div>
+    <ul class="clean">
+      <li><strong>End-to-end typed.</strong> tRPC procedures typed from the Drizzle schema through to the React query hooks.</li>
+      <li><strong>Runs with zero configuration.</strong> A JSON-backed demo store stands in for MySQL, so <em>clone and run</em> works before any credentials exist.</li>
+      <li><strong>Provider-agnostic AI.</strong> A resolution chain — hosted gateway, OpenRouter, local Ollama — with a total deadline across providers and honest degradation when none answer, rather than a spinner that never resolves.</li>
+      <li><strong>White-label by construction.</strong> Branding, personas, reps and territories come from config, not code.</li>
+    </ul>
+    <p style="margin-top:1.5rem">
+      <a class="cta" href="https://github.com/chzchzchzchz/sightline">View the repository →</a>
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="spine">
+    <p>Sightline — designed, built and hardened end to end. Figures on this page are measured from the running application, not estimated. The dataset is synthetic; no real company, contact, or conversation appears anywhere in it.</p>
+  </div>
+</footer>

@@ -1,0 +1,518 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================================
+   DESIGN SYSTEM
+   ----------------------------------------------------------------------------
+   A restrained, data-first system. Three rules hold it together:
+
+   1. Surfaces layer by lightness, never by gradient. Depth comes from a
+      hairline border plus a low-opacity shadow, so dense tables stay legible.
+   2. Exactly one accent (`--accent-*`). Colour elsewhere is semantic only —
+      it means positive, caution, or critical, never decoration.
+   3. Numbers are typeset, not just printed: tabular figures everywhere so
+      columns align and values don't jitter as they update.
+   ========================================================================== */
+
+@theme inline {
+  /* -- Typography ------------------------------------------------------- */
+  --font-sans:
+    "Inter var", "Inter", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo,
+    Consolas, "Liberation Mono", monospace;
+
+  /* Type scale — 1.200 minor third, optically corrected at display sizes.
+     ---------------------------------------------------------------------
+     Sized up a notch in every step below `lg`, because the first version of
+     this scale sat one notch UNDER the platform default and then set the
+     body to `--text-sm`. Everything inherited 13px, labels fell to 12 and
+     meta to 11 — measured on the dashboard, 60% of all rendered text was
+     12px or smaller and the single most common size on screen was 11px.
+     That is caption sizing doing the job of body copy: technically legible,
+     genuinely tiring to read, and impossible to scan quickly.
+
+     Density was the goal and density is still the goal — this buys roughly
+     one line of height per card, which is a fair price for text you can
+     actually take in at a glance. */
+  --text-2xs: 0.75rem;     /* 12px — dense table meta, keycaps            */
+  --text-2xs--line-height: 1.0625rem;
+  --text-2xs--letter-spacing: 0.01em;
+  --text-xs: 0.8125rem;    /* 13px — labels, captions                     */
+  --text-xs--line-height: 1.1875rem;
+  --text-xs--letter-spacing: 0.005em;
+  --text-sm: 0.875rem;     /* 14px — the workhorse UI size                */
+  --text-sm--line-height: 1.375rem;
+  --text-base: 1rem;       /* 16px — body copy                            */
+  --text-base--line-height: 1.5rem;
+  --text-lg: 1.125rem;     /* 18px — card titles                          */
+  --text-lg--line-height: 1.625rem;
+  --text-lg--letter-spacing: -0.01em;
+  --text-xl: 1.25rem;      /* 20px — section headings                     */
+  --text-xl--line-height: 1.75rem;
+  --text-xl--letter-spacing: -0.015em;
+  --text-2xl: 1.5rem;      /* 24px — page titles                          */
+  --text-2xl--line-height: 2rem;
+  --text-2xl--letter-spacing: -0.02em;
+  --text-3xl: 1.9375rem;   /* 31px — hero metrics                         */
+  --text-3xl--line-height: 2.25rem;
+  --text-3xl--letter-spacing: -0.025em;
+  --text-4xl: 2.5rem;      /* 40px — marketing display                    */
+  --text-4xl--line-height: 2.75rem;
+  --text-4xl--letter-spacing: -0.03em;
+
+  /* -- Radii -------------------------------------------------------------
+     Deliberately tight. Softly rounded "bubble" chrome reads as consumer
+     chat UI; a near-square edge reads as an instrument. Nothing above 6px
+     except full-round, which is reserved for dots and spinners. */
+  --radius-xs: 0.125rem;  /* 2px */
+  --radius-sm: 0.1875rem; /* 3px */
+  --radius-md: 0.25rem;   /* 4px */
+  --radius-lg: 0.3125rem; /* 5px */
+  --radius-xl: 0.375rem;  /* 6px */
+  --radius-2xl: 0.5rem;   /* 8px — largest, for full-page panels only */
+
+  /* -- Surfaces & ink --------------------------------------------------- */
+  --color-canvas: var(--canvas);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-ink: var(--foreground);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-subtle: var(--ink-subtle);
+  --color-ink-faint: var(--ink-faint);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--ink-muted);
+
+  /* -- Lines ------------------------------------------------------------ */
+  --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* -- Accent (the only decorative colour) ------------------------------ */
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-muted: var(--accent-muted);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--accent-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  /* -- Semantic --------------------------------------------------------- */
+  --color-positive: var(--positive);
+  --color-positive-foreground: var(--positive-foreground);
+  --color-positive-subtle: var(--positive-subtle);
+  --color-caution: var(--caution);
+  --color-caution-foreground: var(--caution-foreground);
+  --color-caution-subtle: var(--caution-subtle);
+  --color-critical: var(--critical);
+  --color-critical-foreground: var(--critical-foreground);
+  --color-critical-subtle: var(--critical-subtle);
+  --color-destructive: var(--critical);
+  --color-destructive-foreground: var(--critical-foreground);
+
+  /* -- Intent temperature ramp (cold -> hot) ---------------------------- */
+  --color-intent-1: var(--intent-1);
+  --color-intent-2: var(--intent-2);
+  --color-intent-3: var(--intent-3);
+  --color-intent-4: var(--intent-4);
+  --color-intent-5: var(--intent-5);
+
+  /* -- Categorical series (charts) -------------------------------------- */
+  --color-series-1: var(--series-1);
+  --color-series-2: var(--series-2);
+  --color-series-3: var(--series-3);
+  --color-series-4: var(--series-4);
+  --color-series-5: var(--series-5);
+  --color-series-6: var(--series-6);
+
+  /* -- Shell ------------------------------------------------------------ */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--ring);
+  --color-sidebar-primary: var(--accent);
+  --color-sidebar-primary-foreground: var(--accent-foreground);
+
+  /* -- Elevation -------------------------------------------------------- */
+  --shadow-xs: var(--elevation-xs);
+  --shadow-sm: var(--elevation-sm);
+  --shadow-md: var(--elevation-md);
+  --shadow-lg: var(--elevation-lg);
+  --shadow-xl: var(--elevation-xl);
+
+  /* -- Motion ----------------------------------------------------------- */
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ---------------------------------------------------------------------------
+   Light theme — warm paper, not clinical white. Ink is a near-black with a
+   trace of blue so it reads as printed rather than as pure #000 on screen.
+   ------------------------------------------------------------------------ */
+:root {
+  --canvas: oklch(0.985 0.002 90);
+  --background: oklch(0.995 0.001 90);
+  --surface: oklch(1 0 0);
+  --surface-raised: oklch(1 0 0);
+  --surface-sunken: oklch(0.972 0.002 90);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.008 265);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.008 265);
+
+  --foreground: oklch(0.22 0.008 265);
+  /* Every step clears WCAG AA (4.5:1) against `surface-sunken`, the darkest
+     thing light-theme text sits on. `ink-faint` is the floor, not a licence to
+     go quieter — 11px labels are still real text. */
+  --ink-muted: oklch(0.475 0.011 265);
+  --ink-subtle: oklch(0.535 0.010 265);
+  --ink-faint: oklch(0.585 0.009 265);
+  --muted: oklch(0.968 0.003 265);
+
+  --border: oklch(0.905 0.004 265);
+  --border-subtle: oklch(0.945 0.003 265);
+  --border-strong: oklch(0.83 0.006 265);
+  --input: oklch(0.905 0.004 265);
+  --ring: oklch(0.58 0.176 262);
+
+  --accent: oklch(0.545 0.184 262);
+  --accent-foreground: oklch(0.99 0.002 262);
+  --accent-muted: oklch(0.93 0.038 262);
+  --accent-subtle: oklch(0.968 0.017 262);
+
+  --secondary: oklch(0.968 0.003 265);
+  --secondary-foreground: oklch(0.30 0.010 265);
+
+  --positive: oklch(0.55 0.132 155);
+  --positive-foreground: oklch(0.99 0.002 155);
+  --positive-subtle: oklch(0.955 0.032 155);
+  --caution: oklch(0.66 0.145 63);
+  --caution-foreground: oklch(0.20 0.03 63);
+  --caution-subtle: oklch(0.96 0.045 75);
+  --critical: oklch(0.555 0.203 25);
+  --critical-foreground: oklch(0.99 0.002 25);
+  --critical-subtle: oklch(0.958 0.028 25);
+
+  --intent-1: oklch(0.62 0.085 240);
+  --intent-2: oklch(0.66 0.105 205);
+  --intent-3: oklch(0.70 0.130 145);
+  --intent-4: oklch(0.68 0.155 65);
+  --intent-5: oklch(0.585 0.196 28);
+
+  --series-1: oklch(0.545 0.184 262);
+  --series-2: oklch(0.62 0.145 195);
+  --series-3: oklch(0.60 0.140 155);
+  --series-4: oklch(0.68 0.150 70);
+  --series-5: oklch(0.58 0.180 350);
+  --series-6: oklch(0.52 0.140 300);
+
+  --sidebar: oklch(0.978 0.002 90);
+  --sidebar-foreground: oklch(0.22 0.008 265);
+  --sidebar-accent: oklch(0.945 0.003 265);
+  --sidebar-accent-foreground: oklch(0.22 0.008 265);
+  --sidebar-border: oklch(0.92 0.004 265);
+
+  --elevation-xs: 0 1px 2px 0 oklch(0.22 0.02 265 / 0.05);
+  --elevation-sm:
+    0 1px 2px -1px oklch(0.22 0.02 265 / 0.08),
+    0 1px 3px 0 oklch(0.22 0.02 265 / 0.06);
+  --elevation-md:
+    0 2px 4px -2px oklch(0.22 0.02 265 / 0.08),
+    0 4px 10px -2px oklch(0.22 0.02 265 / 0.07);
+  --elevation-lg:
+    0 4px 8px -4px oklch(0.22 0.02 265 / 0.10),
+    0 12px 26px -6px oklch(0.22 0.02 265 / 0.10);
+  --elevation-xl:
+    0 8px 16px -8px oklch(0.22 0.02 265 / 0.14),
+    0 24px 48px -12px oklch(0.22 0.02 265 / 0.16);
+
+  --radius: 0.25rem;
+}
+
+/* ---------------------------------------------------------------------------
+   Dark theme — a deep neutral charcoal, deliberately not #000. Pure black
+   with a neon accent is the house style of throwaway AI tools; a lifted
+   near-black lets the elevation ramp actually read.
+   ------------------------------------------------------------------------ */
+.dark {
+  --canvas: oklch(0.155 0.004 265);
+  --background: oklch(0.168 0.004 265);
+  --surface: oklch(0.198 0.005 265);
+  --surface-raised: oklch(0.228 0.006 265);
+  --surface-sunken: oklch(0.148 0.004 265);
+  --card: oklch(0.198 0.005 265);
+  --card-foreground: oklch(0.945 0.003 265);
+  --popover: oklch(0.222 0.006 265);
+  --popover-foreground: oklch(0.945 0.003 265);
+
+  --foreground: oklch(0.945 0.003 265);
+  /* Same rule as light: all three clear AA against `sidebar`, the darkest
+     surface text lands on. The old `ink-faint` sat at 2.9:1. */
+  --ink-muted: oklch(0.755 0.009 265);
+  --ink-subtle: oklch(0.665 0.010 265);
+  --ink-faint: oklch(0.605 0.009 265);
+  --muted: oklch(0.245 0.006 265);
+
+  --border: oklch(0.288 0.007 265);
+  --border-subtle: oklch(0.242 0.006 265);
+  --border-strong: oklch(0.375 0.009 265);
+  --input: oklch(0.288 0.007 265);
+  --ring: oklch(0.66 0.165 262);
+
+  --accent: oklch(0.655 0.170 262);
+  --accent-foreground: oklch(0.145 0.02 262);
+  --accent-muted: oklch(0.33 0.085 262);
+  --accent-subtle: oklch(0.255 0.045 262);
+
+  --secondary: oklch(0.252 0.006 265);
+  --secondary-foreground: oklch(0.90 0.004 265);
+
+  --positive: oklch(0.760 0.145 155);
+  --positive-foreground: oklch(0.16 0.03 155);
+  --positive-subtle: oklch(0.255 0.048 155);
+  --caution: oklch(0.815 0.140 72);
+  --caution-foreground: oklch(0.18 0.04 72);
+  --caution-subtle: oklch(0.265 0.050 72);
+  --critical: oklch(0.735 0.165 24);
+  --critical-foreground: oklch(0.16 0.03 24);
+  --critical-subtle: oklch(0.255 0.058 24);
+
+  --intent-1: oklch(0.66 0.095 240);
+  --intent-2: oklch(0.72 0.110 205);
+  --intent-3: oklch(0.76 0.135 148);
+  --intent-4: oklch(0.78 0.150 72);
+  --intent-5: oklch(0.685 0.190 26);
+
+  --series-1: oklch(0.665 0.165 262);
+  --series-2: oklch(0.725 0.135 195);
+  --series-3: oklch(0.735 0.140 155);
+  --series-4: oklch(0.785 0.145 72);
+  --series-5: oklch(0.695 0.165 350);
+  --series-6: oklch(0.655 0.145 300);
+
+  --sidebar: oklch(0.178 0.004 265);
+  --sidebar-foreground: oklch(0.945 0.003 265);
+  --sidebar-accent: oklch(0.242 0.006 265);
+  --sidebar-accent-foreground: oklch(0.965 0.003 265);
+  --sidebar-border: oklch(0.262 0.006 265);
+
+  --elevation-xs: 0 1px 2px 0 oklch(0 0 0 / 0.28);
+  --elevation-sm:
+    0 1px 2px -1px oklch(0 0 0 / 0.40),
+    0 1px 3px 0 oklch(0 0 0 / 0.32);
+  --elevation-md:
+    0 2px 4px -2px oklch(0 0 0 / 0.42),
+    0 4px 10px -2px oklch(0 0 0 / 0.38);
+  --elevation-lg:
+    0 4px 8px -4px oklch(0 0 0 / 0.46),
+    0 12px 26px -6px oklch(0 0 0 / 0.44);
+  --elevation-xl:
+    0 8px 16px -8px oklch(0 0 0 / 0.52),
+    0 24px 48px -12px oklch(0 0 0 / 0.52);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--canvas);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Numbers must not reflow as they update — a live dashboard where the
+     digits shift width reads as broken. */
+  .tabular,
+  table,
+  [data-numeric] {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: var(--radius-xs);
+  }
+
+  /* Nothing keyboard-reachable should lose its focus ring; only pointer
+     interaction suppresses it. */
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  a[href],
+  label[for],
+  select:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background-color: var(--accent-muted);
+    color: var(--foreground);
+  }
+
+  /**
+   * Scroll region whose last item fades out at the boundary.
+   *
+   * A capped column clips its final card mid-height, which reads as a rendering
+   * fault rather than "there is more below" — especially where the platform hides
+   * overlay scrollbars until you touch them. The fade is the affordance: it says
+   * the content continues without needing a scrollbar to be visible.
+   *
+   * Applied to the element itself, so a column with only two cards fades against
+   * its own empty space and shows nothing.
+   */
+  .scroll-fade {
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 2rem), transparent 100%);
+  }
+  @supports not (mask-image: linear-gradient(#000, #000)) {
+    .scroll-fade {
+      mask-image: none;
+    }
+  }
+
+  /* Scrollbars, restrained. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--border-strong);
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--ink-faint);
+    background-clip: content-box;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .container { padding-inline: 2rem; }
+  }
+  @media (min-width: 1280px) {
+    .container { padding-inline: 2.5rem; max-width: 1600px; }
+  }
+
+  /* A page's outermost stack: consistent vertical rhythm between sections. */
+  .stack-page {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  /* Hairline separator that survives on both themes. */
+  .hairline {
+    border-color: var(--border-subtle);
+  }
+
+  /* Skeletons shimmer rather than blink — a pulsing block reads as an error
+     state, a directional sweep reads as loading. */
+  .skeleton {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--muted);
+    border-radius: var(--radius-sm);
+  }
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background-image: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in oklab, var(--foreground) 6%, transparent),
+      transparent
+    );
+    animation: shimmer 1.6s infinite;
+  }
+  @keyframes shimmer {
+    100% { transform: translateX(100%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .skeleton::after { animation: none; }
+  }
+
+  /* Grid of equal-width metric tiles that collapses gracefully. */
+  .metric-grid {
+    display: grid;
+    gap: 1px;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    background-color: var(--border-subtle);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+  }
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}

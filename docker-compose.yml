@@ -1,0 +1,70 @@
+# One-command self-host.
+#
+#   docker compose up                                   → zero-config demo at :3333
+#   DEMO_MODE=false docker compose --profile full up    → app + persistent MySQL (real data)
+#
+# After the first `--profile full` boot, create the schema once:
+#   docker compose exec app pnpm db:push
+#
+services:
+  app:
+    build: .
+    ports:
+      - "3333:3333"
+    environment:
+      # Demo by default; set DEMO_MODE=false (with the 'full' profile) for real data.
+      DEMO_MODE: "${DEMO_MODE:-true}"
+      # Defaults to the bundled MySQL below; demo mode ignores it.
+      DATABASE_URL: "${DATABASE_URL:-mysql://root:sightline@db:3306/sightline}"
+      # The bundled mysql:8 below generates its own self-signed certificate, which the
+      # default (verify) correctly refuses. skip-verify still encrypts and still exercises
+      # the TLS handshake — it just cannot authenticate a certificate nobody signed.
+      # Against a managed provider, drop this line and let the default verify.
+      DATABASE_SSL: "${DATABASE_SSL:-skip-verify}"
+      # Required once DEMO_MODE=false: the server refuses to start outside demo mode
+      # with a missing or placeholder secret. Generate one with:
+      #   JWT_SECRET="$(openssl rand -base64 48)" DEMO_MODE=false docker compose --profile full up
+      JWT_SECRET: "${JWT_SECRET:-}"
+      # --- Optional integrations (see ADMIN_SETUP.md) ---
+      # OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
+      # SIXSENSE_API_KEY: "${SIXSENSE_API_KEY:-}"
+      # CLAY_WEBHOOK_SECRET: "${CLAY_WEBHOOK_SECRET:-}"
+    depends_on:
+      db:
+        condition: service_healthy
+        required: false          # db only exists in the 'full' profile
+    # Reads /api/ready, not /api/health. Readiness actually probes the database and the
+    # auth-state store and returns 503 when either is unreachable; liveness deliberately
+    # checks nothing external, so a container marked healthy by it can be one that cannot
+    # serve a single request. The db service has had a real healthcheck all along — the
+    # app, which is the thing users talk to, had none.
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://localhost:3333/api/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""]
+      interval: 15s
+      timeout: 5s
+      # Generous, because first boot runs migrations and seeds; a healthcheck that fails
+      # during normal startup teaches everyone to ignore it.
+      start_period: 60s
+      retries: 5
+    restart: unless-stopped
+
+  # Persistent MySQL — only started with:  docker compose --profile full up
+  db:
+    image: mysql:8
+    profiles: ["full"]
+    environment:
+      MYSQL_ROOT_PASSWORD: sightline
+      MYSQL_DATABASE: sightline
+    ports:
+      - "3306:3306"
+    volumes:
+      - sightline-db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-psightline"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+    restart: unless-stopped
+
+volumes:
+  sightline-db:
