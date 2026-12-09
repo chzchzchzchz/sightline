@@ -86,7 +86,7 @@ out against the account's data.</sub>
 
 ---
 
-## How this was built
+## Verification
 
 Every claim in this README is verified by tooling, not by assertion. `pnpm check:claims` reads the README and the seed data and fails the build when any figure drifts. `pnpm gate` walks every route in a headless browser at desktop and mobile. `pnpm flows` clicks through the app end to end rather than only loading pages. `pnpm tenancy:e2e` signs two customers up in separate workspaces and asserts neither can read the other's data, against the demo store and against a real MySQL. [`docs/QUALITY-GATE.md`](docs/QUALITY-GATE.md) has the detail.
 
